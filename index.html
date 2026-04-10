@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مدرس علي الذكي — النسخة الشاملة v6 · 2026</title>
+<!-- ═══ PWA ═══ -->
+<link rel="manifest" href="./manifest.json">
+<meta name="theme-color" content="#5b7cfa">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="مدرس علي">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png">
+<link rel="apple-touch-icon" sizes="512x512" href="./icon-512.png">
+<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMath()"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;900&family=Tajawal:wght@400;700;900&display=swap');
+
+:root {
+  --bg: #090c14;
+  --surface: #111520;
+  --surface2: #181d2e;
+  --surface3: #1f2538;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.13);
+  --text: #e4e8f2;
+  --muted: #7d8aa8;
+  --accent: #5b7cfa;
+  --accent2: #7c5bfa;
+  --gold: #ffd166;
+  --ok: #4ecb84;
+  --warn: #f5a623;
+  --bad: #f55353;
+  --shams: #ff6b35;
+  --r: 14px; --rs: 8px;
+  --math-c: #fa5b7c; --phys-c: #fa9d5b; --chem-c: #5bfac8;
+  --bio-c: #b05bfa; --ara-c: #5bfa7c; --isl-c: #5bb8fa;
+  --eng-c: #fa8f5b;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  direction: rtl;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ───── HEADER ───── */
+.header {
+  padding: .8rem 1.2rem;
+  background: rgba(17,21,32,.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-shrink: 0;
+  z-index: 100;
+  gap: 12px;
+}
+.logo-wrap { display: flex; align-items: center; gap: 10px; }
+.logo-icon {
+  width: 42px; height: 42px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: grid; place-items: center; font-size: 22px;
+  box-shadow: 0 0 20px rgba(91,124,250,.3);
+  flex-shrink: 0;
+}
+.logo-text { font-family: 'Tajawal', sans-serif; font-size: 16px; font-weight: 900;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.logo-sub { font-size: 11px; color: var(--muted); margin-top: 1px; }
+.header-actions { display: flex; align-items: center; gap: 8px; }
+.days-badge {
+  background: rgba(255,209,102,.12); border: 1px solid rgba(255,209,102,.25);
+  color: var(--gold); font-size: 12px; font-weight: 700;
+  padding: 4px 12px; border-radius: 20px; white-space: nowrap;
+}
+.shams-btn {
+  padding: 7px 14px; border-radius: 20px; border: none; cursor: pointer;
+  background: linear-gradient(135deg, #ff6b35, #ff4500);
+  color: white; font-size: 12px; font-weight: 700; font-family: 'Cairo', sans-serif;
+  display: flex; align-items: center; gap: 5px;
+  box-shadow: 0 0 15px rgba(255,107,53,.3);
+  transition: all .2s;
+}
+.shams-btn:hover { transform: translateY(-1px); box-shadow: 0 0 22px rgba(255,107,53,.5); }
+.icon-btn {
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--border2);
+  background: var(--surface2); color: var(--muted); cursor: pointer; font-size: 16px;
+  display: grid; place-items: center; transition: all .2s;
+}
+.icon-btn:hover { background: var(--surface3); color: var(--text); }
+
+/* ───── SUBJECT BAR ───── */
+.subj-bar {
+  padding: .55rem 1rem;
+  overflow-x: auto;
+  display: flex; gap: 6px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.subj-bar::-webkit-scrollbar { height: 0; }
+.sbtn {
+  padding: 6px 14px; border-radius: 20px;
+  font-size: 12.5px; font-weight: 600; font-family: 'Cairo', sans-serif;
+  border: 1px solid var(--border2); background: transparent;
+  color: var(--muted); cursor: pointer; white-space: nowrap; transition: all .2s;
+  display: flex; align-items: center; gap: 5px;
+}
+.sbtn.on { font-weight: 700; }
+
+/* ───── LAYOUT ───── */
+.layout {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+  min-height: 0;
+}
+.sidebar {
+  width: 220px; flex-shrink: 0;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  overflow-y: auto; padding: .85rem;
+  display: flex; flex-direction: column; gap: 4px;
+}
+.sidebar::-webkit-scrollbar { width: 3px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border2); }
+.sl-title {
+  font-size: 10.5px; font-weight: 700; color: var(--muted);
+  letter-spacing: .06em; padding-bottom: 6px; border-bottom: 1px solid var(--border);
+  margin-bottom: 4px;
+}
+.chbtn {
+  width: 100%; text-align: right;
+  padding: 8px 10px; border-radius: var(--rs);
+  font-size: 12.5px; font-family: 'Cairo', sans-serif;
+  background: transparent; border: none; color: var(--muted);
+  cursor: pointer; transition: all .15s; display: flex; align-items: center;
+  gap: 6px; line-height: 1.45;
+}
+.chbtn:hover { background: var(--surface2); color: var(--text); }
+.chbtn.on { background: var(--surface2); color: var(--text); font-weight: 600; border-right: 3px solid var(--accent); }
+.ch-shams {
+  margin-right: auto; font-size: 10px; padding: 2px 6px;
+  border-radius: 10px; background: rgba(255,107,53,.12);
+  border: 1px solid rgba(255,107,53,.25); color: var(--shams);
+  cursor: pointer; white-space: nowrap; flex-shrink: 0;
+  transition: all .15s;
+}
+.ch-shams:hover { background: rgba(255,107,53,.25); }
+
+/* ───── MAIN CONTENT ───── */
+.content {
+  flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0;
+}
+.modes {
+  padding: .6rem 1rem; border-bottom: 1px solid var(--border);
+  display: flex; gap: 6px; background: var(--surface); flex-shrink: 0; flex-wrap: wrap;
+}
+.mbtn {
+  padding: 6px 15px; border-radius: var(--rs);
+  font-size: 12.5px; font-weight: 600; font-family: 'Cairo', sans-serif;
+  border: 1px solid var(--border2); background: transparent;
+  color: var(--muted); cursor: pointer; transition: all .2s;
+  display: flex; align-items: center; gap: 5px;
+}
+.mbtn.on { background: var(--surface2); color: var(--text); border-color: var(--accent); }
+.mbtn:hover:not(.on) { background: var(--surface2); color: var(--text); }
+
+/* ───── CHAT AREA ───── */
+.chat-wrap {
+  flex: 1; overflow-y: auto; padding: 1.2rem; min-height: 0;
+  display: flex; flex-direction: column; gap: .75rem;
+}
+.chat-wrap::-webkit-scrollbar { width: 3px; }
+.chat-wrap::-webkit-scrollbar-thumb { background: var(--border2); }
+
+.welcome-card {
+  background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: var(--r); padding: 2rem 1.5rem; text-align: center;
+  max-width: 520px; margin: 1.5rem auto;
+}
+.w-icon { font-size: 46px; margin-bottom: .8rem; }
+.w-title { font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+.w-sub { font-size: 13px; color: var(--muted); line-height: 1.95; }
+
+.msg { animation: fadeIn .28s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; } }
+.msg-user { display: flex; justify-content: flex-start; }
+.msg-ai { display: flex; justify-content: flex-end; }
+.bubble {
+  max-width: 80%; padding: 12px 16px; border-radius: var(--r);
+  font-size: 13.5px; line-height: 1.9;
+}
+.bubble-user {
+  background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: var(--r) var(--r) var(--r) 3px;
+}
+.bubble-ai {
+  background: rgba(91,124,250,.1); border: 1px solid rgba(91,124,250,.2);
+  border-radius: var(--r) var(--r) 3px var(--r);
+}
+.bubble-ai strong { color: var(--gold); }
+.formula-box {
+  background: rgba(0,0,0,.35); padding: 5px 12px;
+  border-radius: 6px; font-size: 14px; margin: 4px 0;
+  display: inline-block; border-right: 3px solid var(--accent);
+  font-family: 'Courier New', monospace; direction: ltr; text-align: left;
+}
+.star-note {
+  background: rgba(255,209,102,.09); border: 1px solid rgba(255,209,102,.22);
+  border-radius: 6px; padding: 8px 12px; margin: 6px 0;
+  font-size: 13px; color: var(--gold); line-height: 1.7;
+}
+.warn-note {
+  background: rgba(245,83,83,.08); border: 1px solid rgba(245,83,83,.2);
+  border-radius: 6px; padding: 8px 12px; margin: 6px 0;
+  font-size: 13px; color: var(--bad); line-height: 1.7;
+}
+.video-note {
+  background: rgba(255,107,53,.08); border: 1px solid rgba(255,107,53,.22);
+  border-radius: 6px; padding: 8px 12px; margin: 6px 0;
+  font-size: 12.5px; line-height: 1.7; display: flex; align-items: center; gap: 8px;
+}
+.video-note a { color: var(--shams); text-decoration: none; font-weight: 700; }
+.video-note a:hover { text-decoration: underline; }
+
+.typing-wrap { display: flex; justify-content: flex-end; }
+.typing-bubble {
+  background: rgba(91,124,250,.1); border: 1px solid rgba(91,124,250,.2);
+  border-radius: var(--r) var(--r) 3px var(--r); padding: 12px 16px;
+}
+.dots { display: flex; gap: 4px; align-items: center; }
+.dots span {
+  width: 7px; height: 7px; border-radius: 50%; background: var(--accent);
+  animation: dot .9s infinite;
+}
+.dots span:nth-child(2) { animation-delay: .2s; }
+.dots span:nth-child(3) { animation-delay: .4s; }
+@keyframes dot { 0%,60%,100% { opacity:.2; transform:scale(.8); } 30% { opacity:1; transform:scale(1); } }
+
+/* ───── TEST AREA ───── */
+.test-wrap { flex: 1; overflow-y: auto; padding: 1.2rem; min-height: 0; }
+.test-wrap::-webkit-scrollbar { width: 3px; }
+.test-wrap::-webkit-scrollbar-thumb { background: var(--border2); }
+.test-header {
+  padding: .85rem 1.2rem; background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.qcard {
+  background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: var(--r); padding: 1.1rem; margin-bottom: 10px;
+}
+.qnum {
+  font-size: 11px; font-weight: 700; color: var(--accent);
+  margin-bottom: 7px; display: flex; align-items: center; gap: 6px;
+}
+.qnum-circle {
+  background: rgba(91,124,250,.15); color: var(--accent);
+  width: 22px; height: 22px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center; font-size: 11px;
+}
+.qtag {
+  background: rgba(255,255,255,.06); padding: 2px 7px;
+  border-radius: 4px; font-size: 10px;
+}
+.qmarks { margin-right: auto; font-size: 11px; color: var(--muted); }
+.qtext { font-size: 13.5px; line-height: 1.85; margin-bottom: 10px; }
+.qans {
+  width: 100%; background: rgba(0,0,0,.28); border: 1px solid var(--border2);
+  border-radius: var(--rs); color: var(--text); font-family: 'Cairo', sans-serif;
+  font-size: 13px; padding: 9px 12px; resize: vertical; min-height: 70px;
+  direction: rtl; transition: border-color .2s;
+}
+.qans:focus { outline: none; border-color: var(--accent); }
+.qres {
+  margin-top: 8px; padding: 8px 12px; border-radius: var(--rs);
+  font-size: 13px; line-height: 1.75; display: none;
+}
+.qres.ok { background: rgba(78,203,132,.08); border: 1px solid rgba(78,203,132,.2); color: var(--ok); }
+.qres.partial { background: rgba(245,166,35,.08); border: 1px solid rgba(245,166,35,.2); color: var(--warn); }
+.qres.bad { background: rgba(245,83,83,.08); border: 1px solid rgba(245,83,83,.2); color: var(--bad); }
+.score-card {
+  background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: var(--r); padding: 1.3rem; text-align: center; margin-bottom: 10px;
+}
+.score-big { font-size: 46px; font-weight: 900; font-family: 'Tajawal', sans-serif; }
+
+/* ───── BOTTOM ───── */
+.bottom { background: var(--surface); border-top: 1px solid var(--border); flex-shrink: 0; }
+.quick-row { padding: .5rem 1rem .25rem; display: flex; gap: 6px; flex-wrap: wrap; }
+.qbtn {
+  padding: 4px 11px; border-radius: 20px; font-size: 11.5px;
+  font-family: 'Cairo', sans-serif;
+  background: var(--surface2); border: 1px solid var(--border2);
+  color: var(--muted); cursor: pointer; transition: all .15s;
+}
+.qbtn:hover { color: var(--text); border-color: var(--accent); }
+.input-row { padding: .5rem 1rem .8rem; display: flex; gap: 8px; align-items: flex-end; }
+.ibox {
+  flex: 1; background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: var(--r); color: var(--text); font-family: 'Cairo', sans-serif;
+  font-size: 13.5px; padding: 9px 13px; resize: none;
+  min-height: 42px; max-height: 140px; direction: rtl; transition: border-color .2s;
+}
+.ibox:focus { outline: none; border-color: var(--accent); }
+.send-btn {
+  width: 42px; height: 42px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  border: none; color: white; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all .2s; font-size: 16px; flex-shrink: 0;
+  box-shadow: 0 0 15px rgba(91,124,250,.3);
+}
+.send-btn:hover { transform: scale(1.08); }
+.send-btn:disabled { opacity: .4; cursor: not-allowed; transform: none; }
+
+/* ───── ACTION BUTTONS ───── */
+.abtn {
+  padding: 9px 18px; border-radius: var(--rs); font-size: 13px; font-weight: 600;
+  font-family: 'Cairo', sans-serif; cursor: pointer; transition: all .2s;
+  border: 1px solid var(--border2); background: var(--surface2); color: var(--text);
+}
+.abtn.pr { background: var(--accent); border-color: var(--accent); color: white; }
+.abtn.pr:hover { background: var(--accent2); }
+.abtn:hover:not(.pr) { background: var(--surface3); }
+.abtn:disabled { opacity: .4; cursor: not-allowed; }
+.act-row { display: flex; gap: 7px; flex-wrap: wrap; padding: .5rem 1.2rem 1rem; }
+
+/* ───── MODAL ───── */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.85);
+  z-index: 200; display: flex; align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.modal-box {
+  background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: 18px; padding: 2rem; width: 420px;
+  max-width: calc(100vw - 32px);
+}
+.modal-title { font-size: 17px; font-weight: 700; margin-bottom: 1.2rem; }
+.field { display: grid; gap: 7px; margin-bottom: 14px; }
+.field label { font-size: 12px; color: var(--muted); }
+.field input, .field select {
+  padding: 11px 13px; border-radius: 10px;
+  border: 1px solid var(--border2); background: rgba(0,0,0,.3);
+  color: var(--text); font-family: 'Cairo', sans-serif; font-size: 13px;
+}
+.field input:focus, .field select:focus { outline: none; border-color: var(--accent); }
+.modal-actions { display: flex; gap: 8px; margin-top: .5rem; }
+
+/* ───── SHAMS PANEL ───── */
+.shams-panel {
+  background: rgba(255,107,53,.05); border: 1px solid rgba(255,107,53,.2);
+  border-radius: var(--r); padding: 1rem 1.2rem; margin: .6rem 1.2rem 0;
+  display: none; align-items: center; gap: 10px;
+}
+.shams-panel.visible { display: flex; }
+.shams-panel .sp-text { font-size: 13px; flex: 1; line-height: 1.7; }
+.shams-panel a {
+  padding: 7px 14px; border-radius: 20px;
+  background: linear-gradient(135deg,#ff6b35,#ff4500); color: white;
+  font-size: 12px; font-weight: 700; text-decoration: none;
+  white-space: nowrap; flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(255,107,53,.3);
+}
+
+/* ───── TEST PROGRESS BAR ───── */
+.test-progress-bar-wrap {
+  padding: .5rem 1.2rem .3rem;
+  background: var(--surface2);
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+  display: none;
+}
+.test-progress-bar-wrap.visible { display: block; }
+.test-progress-bar-label {
+  font-size: 11px; color: var(--muted); margin-bottom: 5px;
+  display: flex; justify-content: space-between;
+}
+.test-progress-track {
+  height: 5px; background: rgba(255,255,255,.07); border-radius: 10px; overflow: hidden;
+}
+.test-progress-fill {
+  height: 100%; border-radius: 10px;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  transition: width .4s ease;
+}
+
+/* ───── PREDICT CARDS ───── */
+.pred-card {
+  background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: var(--r); padding: 1.1rem; margin-bottom: 9px;
+}
+.pred-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.pred-title { font-size: 14px; font-weight: 700; }
+.pred-prob {
+  font-size: 11px; font-weight: 700; padding: 2px 9px;
+  border-radius: 20px;
+}
+.ph { background: rgba(250,93,124,.15); color: var(--math-c); }
+.pm { background: rgba(255,209,102,.15); color: var(--gold); }
+.pred-body { font-size: 13px; color: var(--muted); line-height: 1.85; }
+
+/* ───── IMAGE UPLOAD ───── */
+.img-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--surface2); border: 1px solid var(--border2);
+  color: var(--muted); cursor: pointer; font-size: 16px;
+  display: grid; place-items: center; transition: all .2s; flex-shrink: 0;
+}
+.img-btn:hover { background: var(--surface3); color: var(--text); border-color: var(--accent); }
+.img-preview-wrap {
+  padding: .3rem 1rem 0;
+  display: none; align-items: center; gap: 8px;
+}
+.img-preview-wrap.visible { display: flex; }
+.img-preview {
+  width: 48px; height: 48px; border-radius: 8px; object-fit: cover;
+  border: 1px solid var(--border2);
+}
+.img-preview-name { font-size: 11.5px; color: var(--muted); flex: 1; }
+.img-remove {
+  background: none; border: none; color: var(--bad); cursor: pointer;
+  font-size: 14px; padding: 2px 6px; border-radius: 4px;
+}
+.img-remove:hover { background: rgba(245,83,83,.1); }
+
+/* ───── PWA: INSTALL BUTTON ───── */
+.install-btn {
+  padding: 7px 14px; border-radius: 20px; border: none; cursor: pointer;
+  background: linear-gradient(135deg, var(--ok), #2ea868);
+  color: white; font-size: 12px; font-weight: 700; font-family: 'Cairo', sans-serif;
+  display: none; align-items: center; gap: 5px;
+  box-shadow: 0 0 15px rgba(78,203,132,.3);
+  transition: all .2s; animation: fadeIn .4s ease;
+}
+.install-btn.visible { display: flex; }
+.install-btn:hover { transform: translateY(-1px); box-shadow: 0 0 22px rgba(78,203,132,.5); }
+
+/* ───── PWA: OFFLINE BANNER ───── */
+.offline-banner {
+  display: none; position: fixed; top: 0; left: 0; right: 0;
+  background: linear-gradient(135deg, #f5a623, #e8901a);
+  color: white; text-align: center; font-size: 12.5px; font-weight: 700;
+  padding: 8px 16px; z-index: 500; font-family: 'Cairo', sans-serif;
+  animation: slideDown .3s ease;
+}
+.offline-banner.visible { display: block; }
+@keyframes slideDown { from { transform: translateY(-100%); } to { transform: translateY(0); } }
+
+/* ───── PWA: UPDATE TOAST ───── */
+.update-toast {
+  display: none; position: fixed; bottom: 80px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--surface2); border: 1px solid var(--accent);
+  border-radius: 20px; padding: 10px 18px;
+  font-size: 13px; font-family: 'Cairo', sans-serif;
+  z-index: 400; gap: 10px; align-items: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,.4);
+  animation: fadeIn .3s ease;
+}
+.update-toast.visible { display: flex; }
+
+@media (max-width: 640px) {
+  .sidebar { display: none; }
+  .bubble { max-width: 92%; }
+  .header-actions .shams-btn span { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- PWA: OFFLINE BANNER -->
+<div class="offline-banner" id="offline-banner">
+  📵 أنت غير متصل بالإنترنت — المراجعة المركزة والقوانين متاحتان بدون إنترنت
+</div>
+
+<!-- PWA: UPDATE TOAST -->
+<div class="update-toast" id="update-toast">
+  <span>🔄 تحديث جديد متاح</span>
+  <button onclick="applyUpdate()"
+    style="background:var(--accent);color:white;border:none;border-radius:10px;
+      padding:5px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:'Cairo',sans-serif;">
+    تحديث الآن
+  </button>
+  <button onclick="document.getElementById('update-toast').classList.remove('visible')"
+    style="background:none;border:none;color:var(--muted);cursor:pointer;font-size:16px;">✕</button>
+</div>
+
+<!-- SETTINGS MODAL -->
+<div class="modal-overlay" id="settings-modal" style="display:none;">
+  <div class="modal-box">
+    <div class="modal-title">⚙️ إعدادات المدرس الذكي</div>
+    <div class="field">
+      <label>مفتاح OpenAI API (يُحفظ محلياً ولا يُرسل لأي جهة)</label>
+      <input type="password" id="api-key-input" placeholder="sk-..." autocomplete="off">
+    </div>
+    <div class="field">
+      <label>تاريخ الامتحان الوزاري النهائي</label>
+      <input type="date" id="exam-date-input" value="2026-06-02">
+    </div>
+    <div class="field">
+      <label>ملاحظات الحذوفات والتعليمات المنهجية (تُضمَّن في جميع الأسئلة والشرح)</label>
+      <textarea id="notes-input" rows="3"
+        style="padding:11px 13px;border-radius:10px;border:1px solid var(--border2);background:rgba(0,0,0,.3);color:var(--text);font-family:'Cairo',sans-serif;font-size:12.5px;resize:vertical;direction:rtl;width:100%;"
+        placeholder="مثال: الفصل السابع محذوف كلياً — الفيزياء النووية مختصرة — مسائل الحث العكسي خارج المنهج..."></textarea>
+    </div>
+    <div style="background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.2);border-radius:10px;padding:10px 12px;font-size:12px;color:var(--gold);line-height:1.7;margin-bottom:14px;">
+      ⚠️ مفتاح API يُخزّن في متصفحك فقط (localStorage) ويُستخدم حصراً لإرسال طلباتك مباشرةً إلى OpenAI API. لا يمر بأي خادم وسيط. احصل على مفتاحك من: <a href="https://platform.openai.com/api-keys" target="_blank" style="color:var(--accent);">OpenAI Platform</a>
+    </div>
+    <div class="modal-actions">
+      <button class="abtn pr" onclick="saveSettings()">💾 حفظ</button>
+      <button class="abtn" onclick="closeSettings()">إغلاق</button>
+    </div>
+  </div>
+</div>
+
+<!-- WELCOME / FIRST RUN MODAL -->
+<div class="modal-overlay" id="welcome-modal">
+  <div class="modal-box" style="text-align:center;">
+    <div style="font-size:48px;margin-bottom:12px;">🎓</div>
+    <div class="modal-title" style="font-size:20px;text-align:center;">مرحباً بك في مدرس علي الذكي</div>
+    <p style="font-size:13px;color:var(--muted);line-height:1.9;margin-bottom:1.2rem;">
+      نسخة شاملة خاصة بعلي — السادس العلمي العراق 2026<br>
+      بدعم ذكاء اصطناعي حقيقي + تكامل مع <strong style="color:var(--shams);">شمس أكاديمي</strong> للفيديوهات التعليمية
+    </p>
+    <div class="field">
+      <label>أدخل مفتاح OpenAI API لتفعيل الذكاء الاصطناعي</label>
+      <input type="password" id="first-key-input" placeholder="sk-..." autocomplete="off">
+    </div>
+    <p style="font-size:11.5px;color:var(--muted);margin-bottom:12px;">
+      احصل على مفتاحك من
+      <a href="https://platform.openai.com/api-keys" target="_blank" style="color:var(--accent);">OpenAI Platform</a>
+      · يُحفظ في متصفحك فقط
+    </p>
+    <div class="modal-actions" style="justify-content:center;">
+      <button class="abtn pr" onclick="firstSave()" style="min-width:150px;">ابدأ الدراسة 🚀</button>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="logo-wrap">
+    <div class="logo-icon">🎓</div>
+    <div>
+      <div class="logo-text">مدرس علي الذكي</div>
+      <div class="logo-sub">السادس العلمي · العراق 2025-2026 · v6</div>
+    </div>
+  </div>
+  <div class="header-actions">
+    <div class="days-badge" id="days-badge">⏰ ... يوم</div>
+    <button class="install-btn" id="install-btn" onclick="installPWA()" title="تثبيت التطبيق على الشاشة الرئيسية">
+      📲 تثبيت
+    </button>
+    <button class="icon-btn" onclick="showStatsPanel()" title="تقرير تقدم علي">📊</button>
+    <button class="shams-btn" onclick="openShamsMain()">
+      🎬 <span>شمس أكاديمي</span>
+    </button>
+    <button class="icon-btn" onclick="openSettings()" title="الإعدادات">⚙️</button>
+  </div>
+</div>
+
+<!-- SUBJECT BAR -->
+<div class="subj-bar" id="subj-bar"></div>
+
+<!-- SHAMS SUGGESTION PANEL -->
+<div class="shams-panel" id="shams-panel">
+  <span style="font-size:20px;">🎬</span>
+  <div class="sp-text" id="shams-panel-text">شاهد شرح هذا الفصل مع أفضل الأساتذة على شمس أكاديمي</div>
+  <a id="shams-panel-link" href="https://sunn0.netlify.app/" target="_blank">افتح شمس أكاديمي ↗</a>
+</div>
+
+<!-- MAIN LAYOUT -->
+<div class="layout">
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="sl-title">الفصول والوحدات</div>
+    <div id="ch-list"></div>
+  </div>
+
+  <!-- CONTENT -->
+  <div class="content">
+    <div class="modes" id="modes">
+      <button class="mbtn on" onclick="setMode('explain')" id="m-explain">💡 شرح وسؤال</button>
+      <button class="mbtn" onclick="setMode('summary')" id="m-summary">📋 تلخيص</button>
+      <button class="mbtn" onclick="setMode('test')" id="m-test">✏️ اختبار</button>
+      <button class="mbtn" onclick="setMode('predict')" id="m-predict">🎯 مرشحات</button>
+      <button class="mbtn" onclick="setMode('video')" id="m-video">🎬 فيديو تعليمي</button>
+      <button class="mbtn" onclick="setMode('review')" id="m-review">📖 مراجعة مركزة</button>
+      <button class="mbtn" onclick="setMode('laws')" id="m-laws">⚡ أهم القوانين</button>
+    </div>
+
+    <!-- CHAT / TEST CONTAINER -->
+    <div id="test-zone" style="display:flex;flex-direction:column;flex:1;overflow:hidden;min-height:0;">
+      <div class="chat-wrap" id="chat"></div>
+      <div id="test-panel" style="display:none;flex-direction:column;flex:1;overflow:hidden;min-height:0;">
+        <div class="test-header" id="test-header"></div>
+        <div class="test-progress-bar-wrap" id="test-progress-bar-wrap">
+          <div class="test-progress-bar-label">
+            <span id="test-progress-label">تقدم الأسئلة</span>
+            <span id="test-progress-pct">0%</span>
+          </div>
+          <div class="test-progress-track">
+            <div class="test-progress-fill" id="test-progress-fill" style="width:0%"></div>
+          </div>
+        </div>
+        <div class="test-wrap" id="test-body"></div>
+        <div class="act-row" id="test-actions"></div>
+      </div>
+    </div>
+
+    <!-- BOTTOM INPUT -->
+    <div class="bottom">
+      <div class="quick-row" id="quick-row"></div>
+      <div class="img-preview-wrap" id="img-preview-wrap">
+        <img id="img-preview" class="img-preview" src="" alt="صورة مرفقة">
+        <span class="img-preview-name" id="img-preview-name"></span>
+        <button class="img-remove" onclick="clearImage()" title="إزالة الصورة">✕</button>
+      </div>
+      <div class="input-row">
+        <input type="file" id="img-input" accept="image/*" style="display:none" onchange="handleImageSelect(event)">
+        <button class="img-btn" onclick="document.getElementById('img-input').click()" title="إرفاق صورة (حل يدوي، رسم، مخطط...)">🖼️</button>
+        <textarea class="ibox" id="ibox"
+          placeholder="اسألني أي شيء عن هذا الدرس... أو أرفق صورة حلك اليدوي"
+          rows="1"
+          onkeydown="handleKey(event)"
+          oninput="resizeBox(this)"></textarea>
+        <button class="send-btn" id="send-btn" onclick="send()">➤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+//  CURRICULUM DATA — منهج السادس العلمي العراق 2026
+// ═══════════════════════════════════════════════════
+const SUBJECTS = {
+  math: {
+    name: 'رياضيات', icon: '∑', color: '#fa5b7c',
+    shams: 'رياضيات سادس',
+    chapters: [
+      { title: 'المتتاليات الحسابية والهندسية', shams: 'المتتاليات سادس علمي',
+        quickReview: ['المتتالية الحسابية: الفرق بين حدين متتاليين ثابت', 'المتتالية الهندسية: نسبة حد لسابقه ثابتة', 'تحديد نوع المتتالية أولاً ثم تطبيق القانون المناسب'],
+        keyLaws: ['aₙ = a₁ + (n-1)d  (حسابية)', 'Sₙ = n/2 · (a₁ + aₙ)  (مجموع حسابية)', 'aₙ = a₁ · rⁿ⁻¹  (هندسية)', 'Sₙ = a₁(rⁿ - 1)/(r - 1)  (مجموع هندسية)', 'S∞ = a₁/(1-r)  عندما |r| < 1'],
+        commonMistakes: ['الخلط بين d و r', 'حساب n بشكل خاطئ عند إيجاد عدد الحدود', 'نسيان شرط |r|<1 للمتتالية اللانهائية']
+      },
+      { title: 'النهايات والاتصال', shams: 'النهايات والاتصال سادس',
+        quickReview: ['النهاية تصف سلوك الدالة عند اقتراب x من قيمة معينة', 'الاتصال: الدالة متصلة إذا وجدت النهاية وساوت قيمة الدالة', 'القطع من النوع 0/0 تحتاج تحليلاً'],
+        keyLaws: ['lim(x→a) [f(x) ± g(x)] = lim f(x) ± lim g(x)', 'lim(x→0) sinx/x = 1', 'lim(x→∞) (1 + 1/n)ⁿ = e'],
+        commonMistakes: ['التعويض المباشر دون التحقق من الصورة 0/0', 'نسيان حالة النهاية من اليمين واليسار', 'إهمال شرط الاتصال الثلاثي']
+      },
+      { title: 'الاشتقاق — القواعد الأساسية', shams: 'الاشتقاق سادس علمي',
+        quickReview: ['الاشتقاق يقيس معدل التغير الفوري', 'قاعدة الأس هي الأكثر استخداماً', 'ميل المماس = قيمة المشتقة عند النقطة'],
+        keyLaws: ["d/dx(xⁿ) = n·xⁿ⁻¹", "d/dx(c) = 0", "d/dx(sin x) = cos x", "d/dx(cos x) = -sin x", "d/dx(eˣ) = eˣ", "d/dx(ln x) = 1/x"],
+        commonMistakes: ['نسيان إشارة السالب في مشتقة cos', 'عدم تطبيق قاعدة حاصل الضرب بشكل صحيح', 'الخطأ في مشتقة المركبة بإهمال المشتقة الخارجية']
+      },
+      { title: 'الاشتقاق — القواعد المتقدمة (بدون المشتقات العليا)', shams: 'الاشتقاق المتقدم سادس',
+        quickReview: ['قاعدة السلسلة للدوال المركبة', 'مشتقة الدالة الضمنية بالتفاضل بالنسبة لـ x', 'النقاط الحرجة عند f\'(x)=0 أو غير معرّفة'],
+        keyLaws: ["d/dx[f(g(x))] = f'(g(x))·g'(x)  (قاعدة السلسلة)", "d/dx[u·v] = u'v + uv'  (قاعدة الضرب)", "d/dx[u/v] = (u'v - uv')/v²  (قاعدة القسمة)"],
+        commonMistakes: ['نسيان ضرب المشتقة الداخلية في قاعدة السلسلة', 'الخطأ في ترتيب الطرح في قاعدة القسمة', 'عدم إضافة dy/dx عند اشتقاق y ضمنياً']
+      },
+      { title: 'التكامل غير المحدود', shams: 'التكامل سادس علمي',
+        quickReview: ['التكامل عكس الاشتقاق', 'يجب دائماً إضافة ثابت التكامل C', 'التحقق بالاشتقاق من صحة الحل'],
+        keyLaws: ['∫ xⁿ dx = xⁿ⁺¹/(n+1) + C  (n ≠ -1)', '∫ 1/x dx = ln|x| + C', '∫ eˣ dx = eˣ + C', '∫ sin x dx = -cos x + C', '∫ cos x dx = sin x + C'],
+        commonMistakes: ['نسيان ثابت التكامل C', 'تطبيق قاعدة الأس عند n = -1', 'الخطأ في علامة تكامل sin و cos']
+      },
+      { title: 'التكامل المحدود والمساحة', shams: 'التكامل المحدود سادس',
+        quickReview: ['التكامل المحدود يساوي المساحة الجبرية تحت المنحنى', 'نظرية الحساب الأساسية: F(b) - F(a)', 'المساحة بين منحنيين = ∫(العلوي - السفلي)'],
+        keyLaws: ['∫ₐᵇ f(x)dx = F(b) - F(a)', 'المساحة = ∫ₐᵇ |f(x)| dx', 'المساحة بين منحنيين = ∫ₐᵇ [f(x)-g(x)] dx'],
+        commonMistakes: ['نسيان القيمة المطلقة عند حساب المساحة', 'الخطأ في تحديد المنحنى الأعلى', 'إهمال نقاط التقاطع كحدود للتكامل']
+      },
+      { title: 'الأعداد المركبة', shams: 'الأعداد المركبة سادس',
+        quickReview: ['العدد المركب z = a + bi حيث i² = -1', 'المرافق: z̄ = a - bi', 'المعامل: |z| = √(a² + b²)'],
+        keyLaws: ['i² = -1, i³ = -i, i⁴ = 1', '|z| = √(a² + b²)', 'z · z̄ = |z|²', 'القسمة: اضرب في المرافق'],
+        commonMistakes: ['الخطأ في حساب قوى i', 'نسيان ضرب البسط والمقام في مرافق المقام', 'الخلط بين المعامل والجزء الحقيقي']
+      },
+      { title: 'القطوع المخروطية', shams: 'القطوع المخروطية سادس',
+        quickReview: ['الدائرة: مجموعة نقاط متساوية البعد عن المركز', 'القطع المكافئ: مجموعة نقاط تتساوى أبعادها عن البؤرة والدليل', 'القطع الناقص: مجموع البعدين عن البؤرتين ثابت'],
+        keyLaws: ['دائرة: (x-h)² + (y-k)² = r²', 'قطع مكافئ: y² = 4px أو x² = 4py', 'قطع ناقص: x²/a² + y²/b² = 1  (a>b)', 'قطع زائد: x²/a² - y²/b² = 1'],
+        commonMistakes: ['الخلط بين الشكل القياسي للقطع الناقص والزائد', 'إهمال إشارة h وk في معادلة الدائرة', 'نسيان أن c² = a² - b² (ناقص) أو c² = a² + b² (زائد)']
+      },
+      { title: 'المعادلات التفاضلية', shams: 'المعادلات التفاضلية سادس',
+        quickReview: ['فصل المتغيرات: انقل x لجانب وy للجانب الآخر ثم كامل', 'الشرط الابتدائي يحدد قيمة الثابت C', 'النموذج الأسي: y = Ce^(kx)'],
+        keyLaws: ['dy/dx = f(x)g(y) → ∫dy/g(y) = ∫f(x)dx', 'نموذج النمو/التحلل: dN/dt = kN → N = N₀eᵏᵗ'],
+        commonMistakes: ['نسيان الثابت C عند التكامل', 'إهمال الشرط الابتدائي لإيجاد C', 'الخلط بين فصل المتغيرات وطرق أخرى']
+      },
+      { title: 'الهندسة المجسمة (مبرهنات 7,8,9)', shams: 'الهندسة المجسمة سادس',
+        quickReview: ['مبرهنة 7: المستويان المتوازيان يقطعان مستقيمًا بنسب متساوية', 'مبرهنة 8: المستوي الموازي لضلعين في مثلث يقطع الثالث', 'مبرهنة 9: الأوجه المتوازية في متوازي السطوح متشابهة ومتساوية'],
+        keyLaws: ['نسبة التقسيم تُحفظ بالتوازي', 'المقاطع المتوازية في الأسطوانة والمخروط متشابهة'],
+        commonMistakes: ['الخلط بين شرط التوازي والتعامد', 'عدم إثبات التوازي قبل تطبيق المبرهنة', 'إهمال حالة المثلثات المتشابهة في الإثبات']
+      },
+    ]
+  },
+  phys: {
+    name: 'فيزياء', icon: '⚡', color: '#fa9d5b',
+    shams: 'فيزياء سادس علمي',
+    chapters: [
+      { title: 'المتسعات', shams: 'المتسعات فيزياء سادس',
+        quickReview: ['المتسع جهاز يخزن الطاقة الكهربائية على شكل مجال كهربائي', 'السعة تعتمد على مساحة الصفيحتين والمسافة بينهما والوسط الفاصل', 'المتسعات على التوالي: الشحنة واحدة — على التوازي: الجهد واحد'],
+        keyLaws: ['C = Q/V  (السعة)', 'C = ε₀·A/d  (متسع مستوٍ)', 'توالي: 1/C = 1/C₁ + 1/C₂', 'توازٍ: C = C₁ + C₂', 'E = ½CV²  (طاقة المتسع)'],
+        commonMistakes: ['الخلط بين قانون التوالي والتوازي', 'نسيان تربيع V في قانون الطاقة', 'الخطأ في وحدة السعة (فاراد لا كولوم)']
+      },
+      { title: 'الحث الكهرومغناطيسي', shams: 'الحث الكهرومغناطيسي سادس',
+        quickReview: ['تغير الفيض المغناطيسي يولّد قوة دافعة كهربائية', 'قانون فاراداي: القوة الدافعة تتناسب مع معدل تغير الفيض', 'قانون لنز: التيار المحاث يعارض السبب المولّد له'],
+        keyLaws: ['Φ = B·A·cos θ  (الفيض المغناطيسي)', 'ε = -ΔΦ/Δt  (قانون فاراداي)', 'ε = B·L·v  (موصل يتحرك في مجال)', 'M = N·Φ/I  (معامل الحث المتبادل)'],
+        commonMistakes: ['نسيان إشارة السالب في قانون فاراداي', 'الخلط بين الفيض والمجال المغناطيسي', 'إهمال قانون لنز عند تحديد اتجاه التيار']
+      },
+      { title: 'التيار المتناوب', shams: 'التيار المتناوب سادس علمي',
+        quickReview: ['التيار المتناوب يتغير اتجاهه وشدته بصفة دورية', 'القيمة الفعالة هي ما يستخدم في الحسابات العملية', 'الرنين يحدث عند تساوي المفاعلة السعوية والحثية'],
+        keyLaws: ['V_eff = V_max/√2', 'I_eff = I_max/√2', 'X_L = 2πfL  (مفاعلة حثية)', 'X_C = 1/(2πfC)  (مفاعلة سعوية)', 'Z = √(R² + (X_L - X_C)²)  (الممانعة)', 'f₀ = 1/(2π√LC)  (تردد الرنين)'],
+        commonMistakes: ['استخدام القيمة القصوى بدل الفعالة', 'الخلط بين المفاعلة الحثية والسعوية', 'نسيان جمع المقاومات جمعاً متجهياً']
+      },
+      { title: 'البصريات الفيزيائية', shams: 'البصريات الفيزيائية سادس',
+        quickReview: ['التداخل: تلاقي موجتين متماسكتين لتكوين نمط ضوئي', 'الحيود: انحراف الضوء حول الحواف والفتحات', 'الاستقطاب: اقتصار اهتزاز الضوء على اتجاه واحد'],
+        keyLaws: ['تداخل يانج: Δ = d·sin θ', 'بناء: Δ = m·λ  (m = 0,1,2,...)', 'هدام: Δ = (m+½)·λ', 'y = m·λ·L/d  (مواضع البناء)'],
+        commonMistakes: ['الخلط بين شروط البناء والهدام', 'نسيان تحويل الوحدات (nm → m)', 'إهمال الزاوية في حساب الفرق في المسار']
+      },
+      { title: 'الفيزياء الحديثة والنظرية النسبية', shams: 'الفيزياء الحديثة سادس',
+        quickReview: ['الفوتون وحدة طاقة كمية للضوء', 'الظاهرة الكهروضوئية: الإلكترونات تنبعث عند سقوط ضوء', 'النسبية: الكتلة والطاقة متكافئتان'],
+        keyLaws: ['E = hf  (طاقة الفوتون)', 'E_k = hf - W  (ظاهرة كهروضوئية)', 'E = mc²  (تكافؤ الكتلة والطاقة)', 'λ = h/mv  (ازدواجية الموجة-الجسيم)'],
+        commonMistakes: ['الخلط بين التردد والطول الموجي', 'إهمال دالة الشغل في الظاهرة الكهروضوئية', 'الخطأ في وحدات ثابت بلانك h']
+      },
+      { title: 'الفيزياء النووية (المنقح)', shams: 'الفيزياء النووية سادس',
+        quickReview: ['النواة تتكون من بروتونات ونيوترونات', 'الانحلال الإشعاعي: تحول نواة غير مستقرة', 'الانشطار: تحطم نواة ثقيلة مع إطلاق طاقة هائلة'],
+        keyLaws: ['E_binding = Δm · c²', 'N(t) = N₀ · e^(-λt)  (تناقص إشعاعي)', 't½ = 0.693/λ  (عمر النصف)', 'الحفاظ على A و Z في التفاعلات النووية'],
+        commonMistakes: ['نسيان الحفاظ على العدد الكتلي والذري', 'الخطأ في حساب عمر النصف', 'الخلط بين الانشطار والاندماج']
+      },
+      { title: 'الليزر وتطبيقاته (المنقح)', shams: 'الليزر فيزياء سادس',
+        quickReview: ['الليزر ضوء متماسك أحادي اللون', 'الانبعاث المحفوز أساس عمل الليزر', 'تطبيقات: طب، اتصالات، صناعة، قياس'],
+        keyLaws: ['الانبعاث المحفوز: فوتون واحد يولّد فوتونين متطابقين', 'شروط الليزر: عكس التوزيع السكاني + تغذية راجعة + وسط نشط'],
+        commonMistakes: ['الخلط بين الانبعاث التلقائي والمحفوز', 'إهمال شرط عكس التوزيع السكاني', 'عدم ذكر الخصائص الثلاث للضوء الليزري']
+      },
+    ]
+  },
+  chem: {
+    name: 'كيمياء', icon: '⚗', color: '#5bfac8',
+    shams: 'كيمياء سادس علمي',
+    chapters: [
+      { title: 'الثرموداينمك وقانون هس', shams: 'الثرموداينمك كيمياء سادس',
+        quickReview: ['الثرموداينمك يدرس تحولات الطاقة في التفاعلات', 'التفاعل الطارد للحرارة: ΔH سالب', 'قانون هس: ΔH لا يتعلق بمسار التفاعل'],
+        keyLaws: ['ΔH = H_منتجات - H_مواد_بادئة', 'ΔH°rxn = Σ ΔH°f (منتجات) - Σ ΔH°f (مواد بادئة)', 'قانون هس: ΔH = Σ ΔH للخطوات'],
+        commonMistakes: ['الخلط بين ماص وطارد للحرارة', 'نسيان عكس إشارة ΔH عند عكس التفاعل', 'عدم ضرب ΔH بمعاملات الموازنة']
+      },
+      { title: 'الاتزان الكيميائي', shams: 'الاتزان الكيميائي سادس',
+        quickReview: ['الاتزان: معدل التفاعل الأمامي = معدل التفاعل العكسي', 'ثابت الاتزان K يعبر عن نسبة المنتجات للمواد البادئة', 'مبدأ لوشاتيلييه: الجملة تعارض أي تغيير'],
+        keyLaws: ['K = [C]ᶜ[D]ᵈ / [A]ᵃ[B]ᵇ', 'Q < K → التفاعل يسير للأمام', 'Q > K → التفاعل يسير للخلف', 'الضغط ↑ → يسير نحو أقل عدد مولات غازية'],
+        commonMistakes: ['إدراج تراكيز المواد الصلبة أو السائلة في K', 'الخطأ في رفع التراكيز لأسس معاملاتها', 'الخلط بين K_c وK_p']
+      },
+      { title: 'الاتزان الأيوني والأحماض والقواعد', shams: 'الاتزان الأيوني سادس',
+        quickReview: ['الحمض يعطي بروتوناً H⁺، القاعدة تستقبله', 'pH = -log[H⁺]', 'pKw = pH + pOH = 14 عند 25°C'],
+        keyLaws: ['Ka = [H⁺][A⁻]/[HA]  (ثابت تأين الحمض)', 'pH = -log[H⁺]', 'Kw = [H⁺][OH⁻] = 10⁻¹⁴', 'للمحاليل الضعيفة: [H⁺] = √(Ka·C)'],
+        commonMistakes: ['الخلط بين الحمض القوي والضعيف', 'نسيان أن pOH = 14 - pH', 'عدم تذكر أن Ka كبير للحمض القوي']
+      },
+      { title: 'الكيمياء الكهربائية', shams: 'الكيمياء الكهربائية سادس',
+        quickReview: ['الأكسدة: فقدان الإلكترونات — الاختزال: كسب الإلكترونات', 'الخلية الجلفانية تولد كهرباء من تفاعل تلقائي', 'الكهربائية تستخدم طاقة كهربائية لإجراء تفاعل'],
+        keyLaws: ['E°خلية = E°اختزال - E°أكسدة', 'قانون فاراداي: m = (M·I·t)/(n·F)', 'F = 96500 كولوم/مول', 'ΔG° = -nFE°'],
+        commonMistakes: ['الخلط بين القطب الموجب والسالب', 'نسيان إشارة E° عند قلب نصف التفاعل', 'الخطأ في قانون فاراداي (نسيان n أو F)']
+      },
+      { title: 'الكيمياء التناسقية', shams: 'الكيمياء التناسقية سادس',
+        quickReview: ['المركب التناسقي يحتوي على أيون مركزي وروابط', 'الروابط هي أيونات أو جزيئات تعطي زوج إلكتروني', 'عدد التناسق هو عدد الروابط المتصلة بالأيون المركزي'],
+        keyLaws: ['شحنة المركب = شحنة الأيون المركزي + شحنة الروابط', 'عدد التناسق يحدد شكل المركب الهندسي'],
+        commonMistakes: ['الخطأ في حساب شحنة الأيون المركزي', 'الخلط بين الرابطة الأحادية والثنائية', 'نسيان الأقواس في كتابة صيغة المركب التناسقي']
+      },
+      { title: 'الكيمياء التحليلية', shams: 'الكيمياء التحليلية سادس',
+        quickReview: ['التحليل الكمي يحدد الكميات بدقة', 'المعايرة: إيجاد تركيز محلول بمقارنته بمحلول معلوم', 'نقطة التعادل: تفاعل المادتين بالكامل'],
+        keyLaws: ['n = C × V  (عدد المولات)', 'في التعادل: n_حمض = n_قاعدة', 'C₁V₁ = C₂V₂  (تخفيف المحاليل)'],
+        commonMistakes: ['نسيان تحويل الحجم من mL إلى L', 'الخلط بين نقطة التعادل ونقطة نهاية التحليل', 'إهمال التكافؤية (n) في معادلة التعادل']
+      },
+      { title: 'الكيمياء العضوية — الهيدروكربونات', shams: 'الهيدروكربونات كيمياء سادس',
+        quickReview: ['الهيدروكربونات: مركبات من C و H فقط', 'الألكانات مشبعة، الألكينات والألكاينات غير مشبعة', 'البنزين عطري ذو بنية حلقية مستقرة'],
+        keyLaws: ['ألكانات: CₙH₂ₙ₊₂', 'ألكينات: CₙH₂ₙ', 'ألكاينات: CₙH₂ₙ₋₂', 'تفاعل الإضافة للألكينات مع H₂, Br₂, HX, H₂O'],
+        commonMistakes: ['الخلط بين الصيغ العامة للمتجانسات', 'نسيان قاعدة ماركوفنيكوف', 'الخطأ في تسمية الفروع في الـ IUPAC']
+      },
+      { title: 'الكيمياء العضوية — المشتقات', shams: 'المشتقات العضوية سادس',
+        quickReview: ['المشتقات تحتوي مجموعة وظيفية تحدد خصائصها', 'الكحولات: -OH, الألدهيدات: -CHO, الأحماض: -COOH', 'الإسترة: تفاعل حمض مع كحول'],
+        keyLaws: ['الإسترة: حمض كربوكسيلي + كحول → إستر + ماء', 'التسمية: اسم المجموعة الوظيفية + اسم السلسلة', 'الكحولات الأولية → الدهيدات → أحماض'],
+        commonMistakes: ['الخلط بين أنواع الكحولات (أولي/ثانوي/ثالثي)', 'نسيان الماء في تفاعل الإسترة', 'الخطأ في تحديد المجموعة الوظيفية من الصيغة']
+      },
+    ]
+  },
+  bio: {
+    name: 'أحياء', icon: '🧬', color: '#b05bfa',
+    shams: 'أحياء سادس علمي',
+    chapters: [
+      { title: 'الخلية العصبية Neuron', shams: 'الخلية العصبية سادس أحياء',
+        quickReview: ['الخلية العصبية وحدة بناء الجهاز العصبي', 'أجزاؤها: جسم الخلية، التغصنات، المحور', 'نوعان رئيسيان: حسية وحركية'],
+        keyLaws: ['التغصنات: تستقبل الإشارات', 'المحور: ينقل الإشارة بعيداً عن جسم الخلية', 'غمد الميالين: يسرّع التوصيل العصبي'],
+        commonMistakes: ['الخلط بين دور التغصنات والمحور', 'نسيان وظيفة عقد رانفييه', 'الخطأ في تحديد اتجاه النبضة العصبية']
+      },
+      { title: 'المشبك العصبي Synapse', shams: 'المشبك العصبي سادس',
+        quickReview: ['المشبك: منطقة الاتصال بين خليتين عصبيتين', 'الإرسال كيميائي عبر الناقلات العصبية', 'الناقل يُطلق من الفجوات التشابكية'],
+        keyLaws: ['الخطوات: وصول نبضة → إطلاق ناقل عصبي → ارتباط بمستقبل → نبضة جديدة', 'أستيل كولين: ناقل عصبي شائع'],
+        commonMistakes: ['الخلط بين الخلية قبل التشابكية وبعدها', 'نسيان دور إنزيم الكولينستيراز', 'إهمال الشق التشابكي في الشرح']
+      },
+      { title: 'الجهاز العصبي المركزي والمحيطي', shams: 'الجهاز العصبي سادس',
+        quickReview: ['المركزي: الدماغ والحبل الشوكي', 'المحيطي: الأعصاب الصادرة والواردة', 'اللاإرادي: متعاطف ونظير متعاطف'],
+        keyLaws: ['القوس الانعكاسي: مستقبل → عصب حسي → مركز → عصب حركي → عضو مستجيب'],
+        commonMistakes: ['الخلط بين دور المخيخ والمخ', 'نسيان أن القوس الانعكاسي يمر بالحبل الشوكي', 'الخطأ في تحديد نوع العصب (حسي/حركي)']
+      },
+      { title: 'الغدد الصماء والهرمونات', shams: 'الغدد الصماء سادس أحياء',
+        quickReview: ['الغدد الصماء تُفرز هرمونات مباشرة في الدم', 'الهرمون رسول كيميائي يعمل على عضو مستهدف', 'التغذية الراجعة تنظم إفراز الهرمونات'],
+        keyLaws: ['الغدة النخامية: المتحكم الرئيسي', 'الأنسولين: يخفض السكر ← البنكرياس', 'الثيروكسين: ينظم التمثيل الغذائي'],
+        commonMistakes: ['الخلط بين الغدد الصماء وغير الصماء', 'نسيان أن الغدة النخامية تُحكم بالوطاء', 'الخطأ في دور الأنسولين مقابل الجلوكاجون']
+      },
+      { title: 'الجهاز التناسلي وتكوين الأمشاج (مع الحذوفات)', shams: 'الجهاز التناسلي سادس',
+        quickReview: ['الانقسام الاختزالي يُنتج خلايا بنصف العدد الكروموسومي', 'الحيوان المنوي يتشكل في الخصية — البويضة في المبيض', 'الإخصاب يعيد العدد الكروموسومي الكامل'],
+        keyLaws: ['الانقسام الاختزالي: 2n → n', 'الحيوانات المنوية: 4 خلايا وظيفية', 'البويضات: 1 بويضة + 3 أجسام قطبية'],
+        commonMistakes: ['الخلط بين الانقسام الاختزالي والتكاثري', 'نسيان الأجسام القطبية في تكوين البويضات', 'إهمال دور الهرمونات في التناسل']
+      },
+      { title: 'الوراثة — قوانين مندل', shams: 'وراثة مندل سادس أحياء',
+        quickReview: ['قانون الفصل: كل زوج من الجينات يفترق أثناء الانقسام', 'قانون التوزيع المستقل: الجينات في كروموسومات مختلفة', 'الصفة السائدة تظهر عند حمل جين واحد منها'],
+        keyLaws: ['Aa × Aa → 1AA : 2Aa : 1aa  (فينوتيب 3:1)', 'AaBb × AaBb → 9A_B_ : 3A_bb : 3aaB_ : 1aabb'],
+        commonMistakes: ['الخلط بين الجينوتيب والفينوتيب', 'نسيان رسم مربع باينيت بشكل صحيح', 'إهمال نسبة التوقع الاحتمالية']
+      },
+      { title: 'الوراثة — التوارث المرتبط بالجنس', shams: 'الوراثة الجنسية سادس',
+        quickReview: ['الصفات المرتبطة بالجنس تحمل جيناتها كروموسوم X', 'الذكور (XY) يظهرون الصفة المتنحية من جين واحد', 'الإناث (XX) يحتجن جينين متنحيين لإظهار الصفة'],
+        keyLaws: ['عمى الألوان والناعور: مرتبطان بكروموسوم X', 'أم حاملة × أب سليم → 50% أبناء مصابين', 'الإناث الحاملات: X^A X^a'],
+        commonMistakes: ['نسيان أن الأب لا ينقل الصفة لأبنائه الذكور مباشرة', 'الخطأ في كتابة التركيب الجيني للصفات الجنسية', 'الخلط بين الحامل والمصاب']
+      },
+      { title: 'المناعة والأجسام المضادة', shams: 'المناعة سادس أحياء',
+        quickReview: ['المناعة غير النوعية: خط دفاع أول عام', 'المناعة النوعية: استجابة مخصصة لمستضد محدد', 'الأجسام المضادة تُنتجها الخلايا البائية'],
+        keyLaws: ['كل جسم مضاد نوعي لمستضد واحد', 'الخلايا التائية القاتلة تهاجم الخلايا المصابة مباشرة', 'الذاكرة المناعية: استجابة أسرع عند التعرض الثاني'],
+        commonMistakes: ['الخلط بين الخلايا البائية والتائية', 'نسيان دور الخلايا البلعمية', 'إهمال الفرق بين المناعة السلبية والنشطة']
+      },
+    ]
+  },
+  ara: {
+    name: 'عربي', icon: 'ع', color: '#5bfa7c',
+    shams: 'عربي سادس علمي',
+    chapters: [
+      { title: 'المبتدأ والخبر وأشكالهما', shams: 'المبتدأ والخبر سادس عربي',
+        quickReview: ['المبتدأ اسم مرفوع في بداية الجملة الاسمية', 'الخبر يكمل معنى المبتدأ ويكون مفرداً أو جملة أو شبه جملة', 'كلاهما يُرفع بالضمة أو ما ناب عنها'],
+        keyLaws: ['المبتدأ: مرفوع — علامة رفعه الضمة', 'الخبر: مرفوع — يطابق المبتدأ في النوع والعدد', 'الخبر الجملة: تربطه بالمبتدأ رابطة'],
+        commonMistakes: ['الخلط بين الخبر المفرد والجملة الخبرية', 'نسيان الرابط في خبر الجملة', 'إهمال التطابق بين المبتدأ والخبر']
+      },
+      { title: 'كان وأخواتها وإن وأخواتها', shams: 'كان وأخواتها سادس',
+        quickReview: ['كان وأخواتها: تدخل على الجملة الاسمية فترفع المبتدأ وتنصب الخبر', 'إن وأخواتها: تنصب المبتدأ (اسمها) وترفع الخبر (خبرها)', 'التحقق: كان = ماضٍ، يكون = مضارع، كن = أمر'],
+        keyLaws: ['كان وأخواتها: المبتدأ → اسم كان (مرفوع)، الخبر → خبر كان (منصوب)', 'إن وأخواتها: المبتدأ → اسم إن (منصوب)، الخبر → خبر إن (مرفوع)'],
+        commonMistakes: ['الخلط في إعراب اسم إن وخبرها', 'نسيان أن لكن تشبه إن في العمل', 'الخطأ في التعرف على أخوات كان الناقصة والتامة']
+      },
+      { title: 'الفاعل ونائب الفاعل والمفعول به', shams: 'الفاعل سادس عربي',
+        quickReview: ['الفاعل: من قام بالفعل — مرفوع دائماً', 'نائب الفاعل: يحل محل الفاعل في الفعل المبني للمجهول — مرفوع', 'المفعول به: من وقع عليه الفعل — منصوب'],
+        keyLaws: ['الفاعل: مرفوع بالضمة أو الواو', 'نائب الفاعل: المفعول به بعد حذف الفاعل وبناء الفعل للمجهول', 'المفعول به: منصوب بالفتحة أو الياء'],
+        commonMistakes: ['الخلط بين الفاعل ونائب الفاعل', 'نسيان أن المفعول به منصوب لا مجرور', 'الخطأ في تحويل الفعل للمجهول']
+      },
+      { title: 'الحال والتمييز والمفعول المطلق', shams: 'الحال والتمييز سادس',
+        quickReview: ['الحال: وصف هيئة الفاعل أو المفعول — نكرة منصوبة', 'التمييز: يوضح المقصود من اسم مبهم — نكرة منصوبة', 'المفعول المطلق: مصدر يؤكد الفعل أو يبين نوعه أو عدده'],
+        keyLaws: ['الحال: منصوب، نكرة، جاء صاحب الحال معرفة', 'التمييز: منصوب يزيل الإبهام عن عدد أو مقدار', 'المفعول المطلق: منصوب من لفظ الفعل'],
+        commonMistakes: ['الخلط بين الحال والتمييز', 'نسيان أن الحال نكرة وصاحبها معرفة', 'الخطأ في التعرف على المفعول المطلق المؤكد']
+      },
+      { title: 'تحليل النصوص الأدبية والشعرية', shams: 'الأدب والنصوص سادس',
+        quickReview: ['النص الشعري يتميز بالوزن والقافية والصور البيانية', 'التحليل: الفكرة + الأسلوب + الصور البيانية + الألفاظ', 'ابحث عن الموضوع والغرض والمشاعر'],
+        keyLaws: ['الموضوع: ما يدور حوله النص', 'الأسلوب: خصائص لغة الشاعر/الكاتب', 'القيمة الفنية: الصور والموسيقى والانسجام'],
+        commonMistakes: ['الاكتفاء بشرح المعنى دون التحليل الفني', 'إهمال دراسة الألفاظ ودلالاتها', 'الخلط بين أغراض الشعر المختلفة']
+      },
+      { title: 'الصور البيانية والبديع', shams: 'الصور البيانية سادس',
+        quickReview: ['التشبيه: إلحاق شيء بآخر في صفة مشتركة', 'الاستعارة: تشبيه حذف أحد طرفيه', 'الكناية: التعبير عن معنى بلفظ لا يدل عليه مباشرة'],
+        keyLaws: ['التشبيه: مشبه + أداة + مشبه به + وجه شبه', 'استعارة مكنية: حذف المشبه به وبقي لازمه', 'استعارة تصريحية: حذف المشبه وذُكر المشبه به', 'الجناس: تشابه اللفظ واختلاف المعنى', 'الطباق: الجمع بين ضدين'],
+        commonMistakes: ['الخلط بين الاستعارة المكنية والتصريحية', 'نسيان تسمية نوع الكناية', 'إهمال تحديد المحسنات البديعية من اللفظية والمعنوية']
+      },
+      { title: 'التعبير الكتابي والإنشاء', shams: 'التعبير الكتابي سادس',
+        quickReview: ['المقال: مقدمة + عرض + خاتمة', 'الرسالة الرسمية: مفتتح + موضوع + خاتمة + توقيع', 'التلخيص: استخراج الأفكار الرئيسية بأسلوبك'],
+        keyLaws: ['المقدمة: تمهيد جذاب للموضوع', 'العرض: تطوير الأفكار بأدلة وأمثلة', 'الخاتمة: استنتاج أو دعوة أو رأي'],
+        commonMistakes: ['الخلط بين أجزاء المقال', 'استخدام العامية في الكتابة الرسمية', 'إهمال علامات الترقيم وتنظيم الفقرات']
+      },
+      { title: 'الصرف والميزان الصرفي', shams: 'الصرف سادس عربي',
+        quickReview: ['الميزان الصرفي: ف-ع-ل هو الأصل الثلاثي', 'الإبدال والإعلال والإدغام تغيير في بنية الكلمة', 'المصادر والمشتقات من نفس الجذر'],
+        keyLaws: ['وزن فَعَلَ، فَاعَلَ، أَفْعَلَ، فَعَّلَ...', 'اسم الفاعل: فاعل (ثلاثي)، مُفْعِل (رباعي)', 'اسم المفعول: مفعول (ثلاثي)، مُفْعَل (رباعي)'],
+        commonMistakes: ['الخطأ في تحديد الأحرف الأصلية والزائدة', 'الخلط بين قواعد الإعلال والإبدال', 'نسيان وزن المصدر للأفعال المزيدة']
+      },
+    ]
+  },
+  isl: {
+    name: 'إسلامية', icon: '☪', color: '#5bb8fa',
+    shams: 'إسلامية سادس علمي',
+    chapters: [
+      { title: 'الطهارة وأحكامها الكاملة', shams: 'الطهارة سادس إسلامية',
+        quickReview: ['الطهارة شرط لصحة الصلاة والطواف', 'نوعان: طهارة من الحدث وطهارة من الخبث', 'الوضوء للحدث الأصغر، الغسل للأكبر'],
+        keyLaws: ['أركان الوضوء: النية + الوجه + اليدان + الرأس + الرجلان', 'نواقض الوضوء: الخارج من السبيلين، النوم، لمس الفرج...', 'موجبات الغسل: الجنابة، الحيض، النفاس'],
+        commonMistakes: ['الخلط بين الواجبات والسنن', 'نسيان ترتيب أركان الوضوء', 'إهمال شروط صحة التيمم']
+      },
+      { title: 'الصلاة — أركان وواجبات ومبطلات', shams: 'الصلاة سادس إسلامية',
+        quickReview: ['أركان الصلاة لا تصح الصلاة إلا بها', 'الواجبات يجبرها سجود السهو إذا تركت', 'المبطلات تُفسد الصلاة وتستوجب إعادتها'],
+        keyLaws: ['أركان الصلاة: النية، التكبير، القيام، قراءة الفاتحة، الركوع، السجود، التشهد، التسليم', 'مبطلاتها: الحدث، الكلام، الضحك، تعمد الزيادة'],
+        commonMistakes: ['الخلط بين الأركان والواجبات', 'نسيان أن ترك واجب يجبره سجود السهو', 'إهمال شروط صحة الصلاة']
+      },
+      { title: 'الزكاة — شروط وأنصبة ومصارف', shams: 'الزكاة سادس إسلامية',
+        quickReview: ['الزكاة ركن من أركان الإسلام', 'شروطها: الإسلام، الحرية، الملك التام، النصاب، الحول', 'مصارفها ثمانية مذكورة في الآية الكريمة'],
+        keyLaws: ['نصاب الذهب: 85 جرام', 'نصاب الفضة: 595 جرام', 'نصاب النقود: ما يعادل نصاب الذهب أو الفضة', 'المقدار: 2.5% من المال'],
+        commonMistakes: ['الخلط بين النصاب ومقدار الزكاة', 'نسيان شرط الحول', 'إهمال ذكر بعض المصارف الثمانية']
+      },
+      { title: 'الصوم والحج والعمرة', shams: 'الصوم والحج سادس',
+        quickReview: ['الصوم: الإمساك عن المفطرات من الفجر للمغرب', 'الحج فريضة على المستطيع مرة في العمر', 'العمرة: طواف + سعي + حلق/تقصير'],
+        keyLaws: ['مبطلات الصوم: الأكل والشرب والجماع والاستمناء', 'أركان الحج: الإحرام، الوقوف بعرفة، الطواف، السعي', 'أركان العمرة: الإحرام، الطواف، السعي'],
+        commonMistakes: ['الخلط بين مبطلات الصوم ومكروهاته', 'نسيان أن الوقوف بعرفة ركن الحج الأعظم', 'إهمال الترتيب في أعمال الحج']
+      },
+      { title: 'المعاملات الشرعية', shams: 'المعاملات الشرعية سادس',
+        quickReview: ['البيع: إيجاب وقبول مع شروط محددة', 'الربا محرم لما فيه من الظلم', 'العقود الفاسدة تُفسخ'],
+        keyLaws: ['شروط البيع: الرضا، أهلية المتعاقدين، محل مشروع', 'الربا نوعان: ربا الفضل وربا النسيئة', 'القرض: تمليك لمثل للرد بلا فائدة'],
+        commonMistakes: ['الخلط بين البيع الصحيح والفاسد', 'نسيان شروط المبيع الأربعة', 'إهمال الفرق بين ربا الفضل والنسيئة']
+      },
+      { title: 'التفسير — الآيات المقررة', shams: 'التفسير سادس إسلامية',
+        quickReview: ['اقرأ الآية أولاً ثم فسّر كل لفظ غريب', 'استخرج الأحكام الفقهية والعقدية', 'ابحث عن سبب النزول إن وجد'],
+        keyLaws: ['التفسير بالمأثور أوثق من التفسير بالرأي', 'ترتيب مصادر التفسير: القرآن → السنة → الصحابة'],
+        commonMistakes: ['إهمال تفسير المفردات الصعبة', 'الاكتفاء بالمعنى الإجمالي دون التفصيل', 'نسيان الفوائد والأحكام المستنبطة']
+      },
+      { title: 'الحديث الشريف وشرحه', shams: 'الحديث سادس إسلامية',
+        quickReview: ['اعرف الراوي ودرجة الحديث أولاً', 'اشرح الألفاظ الغريبة ثم المعنى العام', 'استنبط الفوائد والأحكام'],
+        keyLaws: ['الحديث الصحيح → الحسن → الضعيف', 'شرح الحديث: تعريف المصطلحات + المعنى + الفوائد'],
+        commonMistakes: ['إهمال درجة الحديث', 'الاكتفاء بترجمة النص دون الاستنباط', 'نسيان ذكر الراوي في متن الإجابة']
+      },
+      { title: 'السيرة النبوية المختصرة', shams: 'السيرة النبوية سادس',
+        quickReview: ['المراحل الكبرى: مكة → الهجرة → المدينة → الفتح', 'أبرز الغزوات: بدر، أحد، الخندق، خيبر، الفتح', 'الهجرة نقطة تحول جوهرية في الإسلام'],
+        keyLaws: ['ترتيب الغزوات الكبرى زمنياً مهم للإجابة', 'الدروس المستفادة من كل مرحلة'],
+        commonMistakes: ['الخلط بين تواريخ الغزوات', 'إهمال الأسباب والنتائج لكل حدث', 'نسيان ذكر الشخصيات المحورية']
+      },
+    ]
+  },
+  eng: {
+    name: 'إنجليزي', icon: '🔤', color: '#fa8f5b',
+    shams: 'انجليزي سادس علمي',
+    chapters: [
+      { title: 'Present & Past Tenses', shams: 'present past tense سادس انجليزي',
+        quickReview: ['Simple Present: habits, facts, routines', 'Present Continuous: actions happening now', 'Simple Past: completed actions in the past'],
+        keyLaws: ['Simple Present: V / V+s (he/she/it)', 'Present Continuous: am/is/are + V-ing', 'Simple Past: V+ed (regular) / irregular forms', 'Past Continuous: was/were + V-ing'],
+        commonMistakes: ['Forgetting -s for 3rd person singular', 'Using present continuous for habits (wrong: I am going to school daily)', 'Confusing simple past with past continuous']
+      },
+      { title: 'Perfect Tenses & Future Forms', shams: 'perfect tense سادس انجليزي',
+        quickReview: ['Present Perfect: past action with present relevance', 'Past Perfect: action before another past action', 'Future: will / going to / present continuous'],
+        keyLaws: ['Present Perfect: have/has + V3', 'Past Perfect: had + V3', 'Future (will): will + V1', 'Future (going to): am/is/are + going to + V1'],
+        commonMistakes: ['Confusing Present Perfect with Simple Past', 'Wrong use of "since" vs "for"', 'Mixing up "will" and "going to"']
+      },
+      { title: 'Conditionals — Zero / First / Second / Third', shams: 'conditionals سادس انجليزي',
+        quickReview: ['Zero: general truths', 'First: real/possible future', 'Second: unreal present/future', 'Third: unreal past'],
+        keyLaws: ['Zero: If + Present, Present', 'First: If + Present, will + V1', 'Second: If + Past, would + V1', 'Third: If + Past Perfect, would have + V3'],
+        commonMistakes: ['Using "will" in the if-clause', 'Confusing Second and Third conditionals', 'Wrong verb form in the result clause']
+      },
+      { title: 'Passive Voice — All Tenses', shams: 'passive voice سادس انجليزي',
+        quickReview: ['Passive moves the focus from doer to receiver', 'Form: be (correct tense) + past participle (V3)', 'By + agent is optional'],
+        keyLaws: ['Present: is/are + V3', 'Past: was/were + V3', 'Future: will be + V3', 'Present Perfect: have/has been + V3', 'Modal: modal + be + V3'],
+        commonMistakes: ['Using wrong tense of "be"', 'Forgetting to use V3 (past participle)', 'Keeping object pronoun instead of subject pronoun']
+      },
+      { title: 'Reported Speech', shams: 'reported speech سادس انجليزي',
+        quickReview: ['Direct speech → Reported speech: change tense, pronouns, time expressions', 'Statements: said/told + that', 'Questions: asked + if/whether/question word'],
+        keyLaws: ['Present → Past', 'Past → Past Perfect', 'Will → Would', 'Can → Could', 'Today → that day, Tomorrow → the next day'],
+        commonMistakes: ['Forgetting to backshift tenses', 'Keeping same pronouns from direct speech', 'Wrong reporting verb for questions vs statements']
+      },
+      { title: 'Relative Clauses & Modal Verbs', shams: 'relative clauses سادس انجليزي',
+        quickReview: ['Relative clauses: who (person), which (thing), where (place), when (time)', 'Defining: no commas — non-defining: commas required', 'Modals express ability, permission, obligation, possibility'],
+        keyLaws: ['Who/that: people', 'Which/that: things', 'Whose: possession', 'Can/could: ability', 'Must/have to: obligation', 'Should: advice', 'May/might: possibility'],
+        commonMistakes: ['Using "that" in non-defining relative clauses', 'Confusing must (obligation) and must (deduction)', 'Omitting the relative pronoun when it is the subject']
+      },
+      { title: 'Reading Comprehension Strategy', shams: 'reading comprehension سادس',
+        quickReview: ['Skim first for main idea, then scan for details', 'Inference questions: use clues in the text', 'Vocabulary in context: look at surrounding sentences'],
+        keyLaws: ['Main idea = topic + controlling idea', 'Supporting details back up the main idea', 'Tone words: critical, optimistic, neutral, concerned'],
+        commonMistakes: ['Answering from personal knowledge not the text', 'Choosing extreme options in True/False', 'Ignoring the context of vocabulary questions']
+      },
+      { title: 'Formal Letter & Essay Writing', shams: 'formal letter writing سادس',
+        quickReview: ['Formal letter: address, date, salutation, body, closing, signature', 'Essay: introduction, body paragraphs, conclusion', 'Use formal vocabulary — avoid contractions'],
+        keyLaws: ['Opening: Dear Sir/Madam or Dear Mr/Ms [Name]', 'Closing: Yours faithfully (unknown) / Yours sincerely (known)', 'Paragraph structure: topic sentence + support + conclusion'],
+        commonMistakes: ['Using "Dear Friend" in formal letters', 'Writing one long paragraph instead of structured paragraphs', 'Mixing formal and informal language']
+      },
+      { title: 'Vocabulary من نصوص المنهج', shams: 'vocabulary سادس انجليزي',
+        quickReview: ['Learn words in context, not isolation', 'Group vocabulary by topic/unit', 'Use synonyms and antonyms to remember better'],
+        keyLaws: ['Collocations: make a decision, do homework, take a break', 'Word families: decide (v) → decision (n) → decisive (adj)', 'Prepositions: depend on, interested in, responsible for'],
+        commonMistakes: ['Confusing similar words (affect vs effect)', 'Wrong preposition after adjective/verb', 'Translating directly from Arabic']
+      },
+    ]
+  },
+};
+
+// ═══════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════
+let curSubj = 'math', curCh = null, curMode = 'explain';
+let loading = false, hist = [], testQs = [], testAnswers = {};
+let apiKey = '', examDate = '2026-06-02', curriculumNotes = '';
+let pendingImage = null; // { base64, mimeType, name }
+
+// ═══════════════════════════════════════════════════
+//  INIT
+// ═══════════════════════════════════════════════════
+function init() {
+  apiKey = localStorage.getItem('ali_openai_key') || '';
+  examDate = localStorage.getItem('ali_exam_date') || '2026-06-02';
+  curriculumNotes = localStorage.getItem('ali_curriculum_notes') || '';
+  document.getElementById('exam-date-input').value = examDate;
+  if (document.getElementById('notes-input'))
+    document.getElementById('notes-input').value = curriculumNotes;
+  if (apiKey) {
+    document.getElementById('welcome-modal').style.display = 'none';
+  }
+  updateDays();
+  renderSubjects();
+  setSubject('math');
+  setInterval(updateDays, 60000);
+  // PWA
+  registerServiceWorker();
+  updateOnlineStatus();
+}
+
+function updateDays() {
+  const d = Math.max(0, Math.ceil((new Date(examDate + 'T00:00:00') - new Date()) / 86400000));
+  document.getElementById('days-badge').textContent = `⏰ ${d} يوم للوزاري`;
+}
+
+// ═══════════════════════════════════════════════════
+//  SETTINGS
+// ═══════════════════════════════════════════════════
+function openSettings() {
+  document.getElementById('notes-input').value = curriculumNotes;
+  document.getElementById('settings-modal').style.display = 'flex';
+}
+function closeSettings() { document.getElementById('settings-modal').style.display = 'none'; }
+function saveSettings() {
+  const k = document.getElementById('api-key-input').value.trim();
+  const d = document.getElementById('exam-date-input').value;
+  const n = document.getElementById('notes-input').value.trim();
+  if (k) { apiKey = k; localStorage.setItem('ali_openai_key', k); }
+  if (d) { examDate = d; localStorage.setItem('ali_exam_date', d); updateDays(); }
+  curriculumNotes = n;
+  localStorage.setItem('ali_curriculum_notes', n);
+  closeSettings();
+  showNotification('✅ تم الحفظ بنجاح');
+}
+function firstSave() {
+  const k = document.getElementById('first-key-input').value.trim();
+  if (!k) { alert('الرجاء إدخال مفتاح API'); return; }
+  apiKey = k;
+  localStorage.setItem('ali_openai_key', k);
+  document.getElementById('welcome-modal').style.display = 'none';
+  showNotification('✅ تم تفعيل الذكاء الاصطناعي!');
+}
+function showNotification(msg) {
+  const el = document.createElement('div');
+  el.textContent = msg;
+  el.style.cssText = `position:fixed;top:80px;left:50%;transform:translateX(-50%);
+    background:rgba(78,203,132,.9);color:#000;padding:10px 20px;
+    border-radius:20px;font-size:13px;font-weight:700;z-index:300;
+    animation:fadeIn .3s ease;`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 2500);
+}
+
+// ═══════════════════════════════════════════════════
+//  SHAMS ACADEMY
+// ═══════════════════════════════════════════════════
+function openShamsMain() {
+  window.open('https://sunn0.netlify.app/', '_blank');
+}
+function openShamsChapter(keyword) {
+  // Try search query param; if site doesn't support it, it still opens the homepage
+  const url = keyword
+    ? `https://sunn0.netlify.app/?search=${encodeURIComponent(keyword)}`
+    : 'https://sunn0.netlify.app/';
+  window.open(url, '_blank');
+}
+function updateShamsPanel() {
+  const panel = document.getElementById('shams-panel');
+  if (curCh === null) { panel.classList.remove('visible'); return; }
+  const ch = SUBJECTS[curSubj].chapters[curCh];
+  document.getElementById('shams-panel-text').textContent =
+    `🎬 ابحث عن "${ch.title}" في شمس أكاديمي`;
+  document.getElementById('shams-panel-link').href = `https://sunn0.netlify.app/?search=${encodeURIComponent(ch.shams)}`;
+  document.getElementById('shams-panel-link').onclick = null;
+  panel.classList.add('visible');
+}
+
+// ═══════════════════════════════════════════════════
+//  RENDER SUBJECTS
+// ═══════════════════════════════════════════════════
+function renderSubjects() {
+  const bar = document.getElementById('subj-bar');
+  bar.innerHTML = Object.entries(SUBJECTS).map(([k, s]) => {
+    const on = k === curSubj;
+    const style = on
+      ? `background:rgba(${hexRgb(s.color)},.14);color:${s.color};border-color:rgba(${hexRgb(s.color)},.32);`
+      : '';
+    return `<button class="sbtn${on ? ' on' : ''}" onclick="setSubject('${k}')" id="sb-${k}" style="${style}">
+      ${s.icon} ${s.name}</button>`;
+  }).join('');
+}
+
+function hexRgb(h) {
+  const r = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(h);
+  return r ? `${parseInt(r[1],16)},${parseInt(r[2],16)},${parseInt(r[3],16)}` : '91,124,250';
+}
+
+function setSubject(k) {
+  curSubj = k; curCh = null;
+  document.querySelectorAll('.sbtn').forEach(b => { b.classList.remove('on'); b.style.cssText = ''; });
+  const s = SUBJECTS[k], btn = document.getElementById(`sb-${k}`);
+  btn.classList.add('on');
+  btn.style.background = `rgba(${hexRgb(s.color)},.14)`;
+  btn.style.color = s.color;
+  btn.style.borderColor = `rgba(${hexRgb(s.color)},.32)`;
+  renderChapters(); renderQuick(); clearAll(); showWelcome();
+  document.getElementById('shams-panel').classList.remove('visible');
+}
+
+// renderChapters is defined later in the progress tracking section (includes score badges)
+
+function setCh(i) {
+  curCh = i;
+  document.querySelectorAll('.chbtn').forEach(b => b.classList.remove('on'));
+  const btn = document.getElementById(`ch-${i}`);
+  if (btn) btn.classList.add('on');
+  clearAll(); updateShamsPanel();
+  if (curMode === 'test') startTest();
+  else if (curMode === 'summary') doSummary();
+  else if (curMode === 'predict') doPredict();
+  else if (curMode === 'video') doVideoSuggestion();
+  else if (curMode === 'review') showQuickReview();
+  else if (curMode === 'laws') showKeyLaws();
+  else showChWelcome();
+}
+
+// ═══════════════════════════════════════════════════
+//  MODE SWITCHING
+// ═══════════════════════════════════════════════════
+function setMode(m) {
+  curMode = m;
+  document.querySelectorAll('.mbtn').forEach(b => b.classList.remove('on'));
+  document.getElementById(`m-${m}`).classList.add('on');
+  renderQuick(); clearAll();
+  if (curCh === null) { showWelcome(); return; }
+  if (m === 'test') startTest();
+  else if (m === 'summary') doSummary();
+  else if (m === 'predict') doPredict();
+  else if (m === 'video') doVideoSuggestion();
+  else if (m === 'review') showQuickReview();
+  else if (m === 'laws') showKeyLaws();
+  else showChWelcome();
+}
+
+function renderQuick() {
+  const map = {
+    explain: ['اشرح المفهوم الأساسي', 'أعطني مثالاً محلولاً', 'ما أهم النقاط الوزارية؟', 'ما الأخطاء الشائعة؟', 'كيف أحل هذا النوع من الأسئلة؟'],
+    summary: ['لخص هذا الفصل', 'ما أهم المعادلات والقوانين؟', 'أعطني ورقة مراجعة سريعة', 'ما الفرق بين المفاهيم الرئيسية؟'],
+    test: [], predict: [], video: []
+  };
+  document.getElementById('quick-row').innerHTML = (map[curMode] || []).map(t =>
+    `<button class="qbtn" onclick="quickAsk('${t.replace(/'/g, "\\'")}')">${t}</button>`).join('');
+}
+
+// ═══════════════════════════════════════════════════
+//  CHAT HELPERS
+// ═══════════════════════════════════════════════════
+function clearAll() {
+  hist = [];
+  const chat = document.getElementById('chat');
+  chat.innerHTML = ''; chat.style.display = 'block';
+  const tp = document.getElementById('test-panel');
+  tp.style.display = 'none';
+  document.getElementById('test-body').innerHTML = '';
+  document.getElementById('test-header').innerHTML = '';
+  document.getElementById('test-actions').innerHTML = '';
+  const pb = document.getElementById('test-progress-bar-wrap');
+  if (pb) pb.classList.remove('visible');
+}
+
+function showWelcome() {
+  document.getElementById('chat').innerHTML = `
+    <div class="welcome-card">
+      <div class="w-icon">🎓</div>
+      <div class="w-title">مرحباً يا علي!</div>
+      <div class="w-sub">
+        اختر المادة من الشريط العلوي ثم الفصل من القائمة الجانبية.<br>
+        بعدها اختر الوضع: <strong>شرح</strong> أو <strong>تلخيص</strong> أو <strong>اختبار</strong> أو <strong>مرشحات</strong> أو <strong>فيديو تعليمي</strong>.<br><br>
+        يمكنك أيضاً الضغط على 🎬 بجانب أي فصل لمشاهدة شرح على <strong style="color:var(--shams);">شمس أكاديمي</strong>. 💪
+      </div>
+    </div>`;
+}
+
+function showChWelcome() {
+  const s = SUBJECTS[curSubj], ch = s.chapters[curCh];
+  document.getElementById('chat').innerHTML = `
+    <div class="welcome-card">
+      <div class="w-icon" style="color:${s.color}">${s.icon}</div>
+      <div class="w-title" style="color:${s.color}">${ch.title}</div>
+      <div class="w-sub">
+        اسألني أي شيء عن هذا الفصل، أو اضغط زر <strong>تلخيص</strong> لبدء المذاكرة مباشرة.<br>
+        أو شاهد شرح الفصل على
+        <a href="https://sunn0.netlify.app/" target="_blank" style="color:var(--shams);">شمس أكاديمي 🎬</a>
+      </div>
+    </div>`;
+}
+
+function addMsg(html, isUser) {
+  const chat = document.getElementById('chat');
+  chat.querySelector('.welcome-card')?.remove();
+  const div = document.createElement('div');
+  div.className = `msg msg-${isUser ? 'user' : 'ai'}`;
+  div.innerHTML = `<div class="bubble bubble-${isUser ? 'user' : 'ai'}">${html}</div>`;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+  if (!isUser) requestAnimationFrame(() => renderMathInElement(div));
+}
+
+function showTyping() {
+  const chat = document.getElementById('chat');
+  const div = document.createElement('div');
+  div.id = 'typing-indicator'; div.className = 'msg msg-ai';
+  div.innerHTML = `<div class="typing-bubble"><div class="dots"><span></span><span></span><span></span></div></div>`;
+  chat.appendChild(div);
+  chat.scrollTop = chat.scrollHeight;
+}
+function hideTyping() { document.getElementById('typing-indicator')?.remove(); }
+
+// ═══════════════════════════════════════════════════
+//  FORMAT AI RESPONSE  (KaTeX-safe + fixed video regex)
+// ═══════════════════════════════════════════════════
+function fmt(raw) {
+  // ① Extract math BEFORE escaping so KaTeX symbols like < > survive
+  const mathSlots = [];
+  let t = String(raw);
+  const mathPatterns = [
+    /\$\$[\s\S]+?\$\$/g,          // $$...$$
+    /\$[^\n$]+?\$/g,              // $...$
+    /\\\[[\s\S]+?\\\]/g,          // \[...\]
+    /\\\([\s\S]+?\\\)/g           // \(...\)
+  ];
+  mathPatterns.forEach(re => {
+    t = t.replace(re, m => {
+      mathSlots.push(m);
+      return `%%MATH${mathSlots.length - 1}%%`;
+    });
+  });
+
+  // ② Now escape HTML safely
+  let s = escH(t);
+
+  // ③ Apply custom formatting
+  s = s.replace(/⟨([^⟩]+)⟩/g, '<span class="formula-box">$1</span>');
+  s = s.replace(/⭐\s*([^\n]+)/g, '<div class="star-note">⭐ $1</div>');
+  s = s.replace(/⚠️\s*([^\n]+)/g, '<div class="warn-note">⚠️ $1</div>');
+  // Strict: ONLY matches markdown-style 🎬 [text](url) — no bare-emoji fallback
+  s = s.replace(/🎬\s*\[([^\]]+)\]\(([^)]+)\)/g,
+    '<div class="video-note">🎬 <a href="$2" target="_blank">$1 ↗</a></div>');
+  s = s.replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>');
+  s = s.replace(/\n\n/g, '<br><br>').replace(/\n/g, '<br>');
+
+  // ④ Restore math placeholders untouched so KaTeX can parse them
+  mathSlots.forEach((m, i) => { s = s.replace(`%%MATH${i}%%`, m); });
+  return s;
+}
+
+function escH(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function renderMathInElement(el) {
+  if (window.renderMathInElement) {
+    try {
+      window.renderMathInElement(el, {
+        delimiters: [
+          { left: '$$', right: '$$', display: true },
+          { left: '$', right: '$', display: false },
+          { left: '\\(', right: '\\)', display: false },
+          { left: '\\[', right: '\\]', display: true }
+        ],
+        throwOnError: false
+      });
+    } catch (e) {}
+  }
+}
+
+function renderMath() {
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.bubble-ai').forEach(renderMathInElement);
+  });
+}
+
+function updateTestProgress() {
+  if (!testQs.length) return;
+  const answered = testQs.filter((_, i) => {
+    const el = document.getElementById(`ans-${i}`);
+    return el && el.value.trim().length > 0;
+  }).length;
+  const pct = Math.round((answered / testQs.length) * 100);
+  const fill = document.getElementById('test-progress-fill');
+  const label = document.getElementById('test-progress-label');
+  const pctEl = document.getElementById('test-progress-pct');
+  if (fill) fill.style.width = pct + '%';
+  if (label) label.textContent = `أجبت على ${answered} من ${testQs.length} أسئلة`;
+  if (pctEl) pctEl.textContent = pct + '%';
+}
+
+// ═══════════════════════════════════════════════════
+//  API CALL — OpenAI (text)
+// ═══════════════════════════════════════════════════
+async function callOpenAI(systemPrompt, userMsg) {
+  if (!apiKey) {
+    document.getElementById('welcome-modal').style.display = 'flex';
+    throw new Error('لا يوجد مفتاح API. أدخل مفتاح OpenAI أولاً.');
+  }
+  const messages = [
+    { role: 'system', content: systemPrompt },
+    ...hist.map(h => ({ role: h.role === 'model' ? 'assistant' : h.role, content: h.content })),
+    { role: 'user', content: userMsg }
+  ];
+  const res = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + apiKey
+    },
+    body: JSON.stringify({
+      model: 'gpt-4o-mini',
+      messages,
+      max_tokens: 1800
+    })
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error?.message || `HTTP ${res.status}`);
+  }
+  const d = await res.json();
+  const txt = d.choices?.[0]?.message?.content || 'لم تصل إجابة.';
+  hist.push({ role: 'user', content: userMsg }, { role: 'model', content: txt });
+  if (hist.length > 24) hist = hist.slice(-24);
+  return txt;
+}
+
+// ═══════════════════════════════════════════════════
+//  API CALL — OpenAI JSON mode (for test/grade)
+// ═══════════════════════════════════════════════════
+async function callOpenAIJSON(systemPrompt, userMsg) {
+  if (!apiKey) {
+    document.getElementById('welcome-modal').style.display = 'flex';
+    throw new Error('لا يوجد مفتاح API.');
+  }
+  const res = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + apiKey
+    },
+    body: JSON.stringify({
+      model: 'gpt-4o-mini',
+      messages: [
+        { role: 'system', content: systemPrompt + '\nأرجع JSON فقط بدون أي نص إضافي أو backticks.' },
+        { role: 'user', content: userMsg }
+      ],
+      response_format: { type: 'json_object' },
+      max_tokens: 1800
+    })
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error?.message || `HTTP ${res.status}`);
+  }
+  const d = await res.json();
+  const txt = d.choices?.[0]?.message?.content || '{}';
+  try {
+    return JSON.parse(txt);
+  } catch (e) {
+    // محاولة استخراج JSON إذا فشل parsing المباشر
+    const match = txt.match(/\{[\s\S]*\}/);
+    if (match) return JSON.parse(match[0]);
+    throw new Error('فشل في معالجة رد الذكاء الاصطناعي. حاول مجدداً.');
+  }
+}
+
+// ═══════════════════════════════════════════════════
+//  API CALL — OpenAI Multimodal (image + text)
+// ═══════════════════════════════════════════════════
+async function callOpenAIMultimodal(systemPrompt, userMsg, image) {
+  if (!apiKey) {
+    document.getElementById('welcome-modal').style.display = 'flex';
+    throw new Error('لا يوجد مفتاح API.');
+  }
+  const res = await fetch('https://api.openai.com/v1/chat/completions', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'Authorization': 'Bearer ' + apiKey
+    },
+    body: JSON.stringify({
+      model: 'gpt-4o-mini',
+      messages: [
+        { role: 'system', content: systemPrompt },
+        {
+          role: 'user',
+          content: [
+            { type: 'text', text: userMsg || 'حلل هذه الصورة وأعطني ملاحظاتك التعليمية التفصيلية' },
+            { type: 'image_url', image_url: { url: `data:${image.mimeType};base64,${image.base64}` } }
+          ]
+        }
+      ],
+      max_tokens: 1800
+    })
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.error?.message || `HTTP ${res.status}`);
+  }
+  const d = await res.json();
+  return d.choices?.[0]?.message?.content || 'لم تصل إجابة.';
+}
+
+// ═══════════════════════════════════════════════════
+//  SYSTEM PROMPT BASE
+// ═══════════════════════════════════════════════════
+function sysBase() {
+  const s = SUBJECTS[curSubj];
+  const ch = curCh !== null ? s.chapters[curCh].title : 'عام';
+  const shamsUrl = curCh !== null
+    ? `https://sunn0.netlify.app/?search=${encodeURIComponent(s.chapters[curCh].shams)}`
+    : 'https://sunn0.netlify.app/';
+  const notesLine = curriculumNotes
+    ? `\nملاحظات المنهج والحذوفات (مهمة جداً، التزم بها): ${curriculumNotes}`
+    : '';
+  return `أنت مدرس خبير ومتحمس متخصص في تدريس ${s.name} للصف السادس العلمي في العراق عام 2025-2026.
+الفصل الحالي: "${ch}". المادة: ${s.name}.${notesLine}
+أسلوبك: واضح ومشجع ومحبّب لعلي. ضع القوانين والمعادلات بين ⟨ ⟩ حتى تتميز.
+اسبق النقاط الوزارية المهمة بـ ⭐ واستخدم ⚠️ للتحذير من الأخطاء الشائعة.
+عندما يناسب الموضوع، اقترح للطالب مشاهدة الشرح على شمس أكاديمي هكذا بالضبط:
+🎬 [شرح ${ch} على شمس أكاديمي](${shamsUrl})
+الرد باللغة العربية دائماً بأسلوب مبسط وواضح.`;
+}
+
+// ═══════════════════════════════════════════════════
+//  IMAGE UPLOAD HELPERS
+// ═══════════════════════════════════════════════════
+function handleImageSelect(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  if (!file.type.startsWith('image/')) { alert('الرجاء اختيار ملف صورة فقط.'); return; }
+  if (file.size > 10 * 1024 * 1024) { alert('حجم الصورة كبير جداً (الحد الأقصى 10MB).'); return; }
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const base64 = e.target.result.split(',')[1];
+    pendingImage = { base64, mimeType: file.type, name: file.name };
+    const preview = document.getElementById('img-preview');
+    preview.src = e.target.result;
+    document.getElementById('img-preview-name').textContent = file.name;
+    document.getElementById('img-preview-wrap').classList.add('visible');
+  };
+  reader.readAsDataURL(file);
+  event.target.value = '';
+}
+
+function clearImage() {
+  pendingImage = null;
+  document.getElementById('img-preview').src = '';
+  document.getElementById('img-preview-wrap').classList.remove('visible');
+}
+
+// ═══════════════════════════════════════════════════
+//  SEND / QUICK ASK
+// ═══════════════════════════════════════════════════
+async function send() {
+  const box = document.getElementById('ibox');
+  const msg = box.value.trim();
+  const hasImage = !!pendingImage;
+  if (!msg && !hasImage) return;
+  if (loading) return;
+
+  const displayMsg = msg || '📷 حلل هذه الصورة من فضلك';
+  box.value = ''; resizeBox(box);
+
+  // Build user bubble HTML
+  let bubbleHtml = escH(displayMsg);
+  if (hasImage) {
+    bubbleHtml = `<div style="margin-bottom:6px;"><img src="data:${pendingImage.mimeType};base64,${pendingImage.base64}"
+      style="max-width:220px;max-height:160px;border-radius:8px;border:1px solid var(--border2);display:block;"></div>` + bubbleHtml;
+  }
+  addMsg(bubbleHtml, true);
+  showTyping();
+
+  loading = true;
+  document.getElementById('send-btn').disabled = true;
+
+  const imgSnap = pendingImage;
+  clearImage();
+
+  try {
+    let r;
+    if (imgSnap) {
+      r = await callOpenAIMultimodal(sysBase(), msg || 'حلل هذه الصورة وأعطني ملاحظاتك التعليمية التفصيلية', imgSnap);
+    } else {
+      r = await callOpenAI(sysBase(), msg);
+    }
+    hideTyping(); addMsg(fmt(r), false);
+  } catch (e) {
+    hideTyping();
+    showAPIErrorFallback(e.message);
+  }
+  loading = false;
+  document.getElementById('send-btn').disabled = false;
+}
+
+function quickAsk(t) { document.getElementById('ibox').value = t; send(); }
+function handleKey(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); send(); } }
+function resizeBox(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 140) + 'px'; }
+
+// ═══════════════════════════════════════════════════
+//  SUMMARY MODE
+// ═══════════════════════════════════════════════════
+async function doSummary() {
+  if (curCh === null) { showWelcome(); return; }
+  const s = SUBJECTS[curSubj], ch = s.chapters[curCh];
+  clearAll();
+  addMsg(`📋 لخص لي فصل: <strong>${escH(ch.title)}</strong>`, true);
+  showTyping(); loading = true;
+  const sys = `${sysBase()}
+اكتب ملخصاً شاملاً ومنظماً يشمل:
+① التعريفات الأساسية والمفاهيم الجوهرية
+② القوانين والمعادلات (بين ⟨ ⟩) مع شرح كل رمز
+③ النقاط الوزارية الأكثر أهمية ⭐
+④ الأخطاء الشائعة التي يقع فيها الطلاب ⚠️
+⑤ خطوات حل الأسئلة الشائعة
+⑥ نصيحة ذهبية لعلي لتحقيق أعلى درجة في هذا الفصل
+في النهاية، اقترح مشاهدة الشرح على شمس أكاديمي.
+الأسلوب: منظم، مختصر، مفيد للغاية.`;
+  try {
+    const r = await callOpenAI(sys, `اكتب ملخصاً شاملاً لفصل: ${ch.title} في مادة ${s.name}`);
+    hideTyping(); addMsg(fmt(r), false);
+  } catch (e) {
+    hideTyping();
+    showAPIErrorFallback(e.message);
+  }
+  loading = false;
+  document.getElementById('send-btn').disabled = false;
+}
+
+// ═══════════════════════════════════════════════════
+//  PREDICT MODE
+// ═══════════════════════════════════════════════════
+async function doPredict() {
+  if (curCh === null) { showWelcome(); return; }
+  const s = SUBJECTS[curSubj], ch = s.chapters[curCh];
+  clearAll();
+  addMsg(`🎯 أريد مرشحات وزاري 2026 لفصل: <strong>${escH(ch.title)}</strong>`, true);
+  showTyping(); loading = true;
+  const sys = `أنت خبير متخصص في تحليل أنماط أسئلة وزاريات السادس العلمي في العراق لمادة ${s.name}.
+قدّم تحليلاً تدريبياً استرشادياً (وليس ضماناً رسمياً) لفصل "${ch.title}" يتضمن:
+① الموضوعات التي تتكرر كثيراً في وزاريات هذه المادة بشكل عام، مع تقدير احتمالية ظهورها.
+② نوع الأسئلة المتوقعة (حسابية؟ نظرية؟ رسم؟ إثبات؟ مقارنة؟).
+③ المواضيع المهمة تدريبياً مرتّبة حسب الأهمية: (عالية جداً ⭐⭐⭐ / عالية ⭐⭐ / متوسطة ⭐).
+④ الزوايا الخادعة التي يحبها واضعو الأسئلة ⚠️.
+⑤ الاستراتيجية المثلى لعلي للحصول على أعلى درجة في هذا الفصل.
+⑥ توصية بمشاهدة الفصل على شمس أكاديمي:
+🎬 [شرح ${ch.title} على شمس أكاديمي](https://sunn0.netlify.app/?search=${encodeURIComponent(ch.shams)})
+تنبيه مهم: هذا تحليل تدريبي استرشادي بناءً على الأنماط العامة، وليس ضماناً لأسئلة الوزاري الفعلي. لا تذكر سنوات بعينها بصيغة جازمة دون بيانات موثقة.`;
+  try {
+    const r = await callOpenAI(sys, `قدم تحليل المرشحات الوزارية لفصل: ${ch.title} في مادة ${s.name}`);
+    hideTyping(); addMsg(fmt(r), false);
+  } catch (e) {
+    hideTyping();
+    showAPIErrorFallback(e.message);
+  }
+  loading = false;
+  document.getElementById('send-btn').disabled = false;
+}
+
+// ═══════════════════════════════════════════════════
+//  VIDEO MODE — محلي 100% بدون API
+// ═══════════════════════════════════════════════════
+function doVideoSuggestion() {
+  if (curCh === null) { showWelcome(); return; }
+  const s = SUBJECTS[curSubj], ch = s.chapters[curCh];
+  clearAll();
+  const shamsUrl = `https://sunn0.netlify.app/?search=${encodeURIComponent(ch.shams)}`;
+
+  const html = `
+    <div class="welcome-card" style="max-width:560px;text-align:right;">
+      <div style="font-size:32px;margin-bottom:8px;">🎬</div>
+      <div style="font-size:17px;font-weight:700;margin-bottom:4px;">${escH(ch.title)}</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:16px;">${escH(s.name)} — السادس العلمي</div>
+
+      <div style="background:rgba(255,107,53,.08);border:1px solid rgba(255,107,53,.22);border-radius:10px;padding:12px 14px;margin-bottom:14px;">
+        <div style="font-size:12px;color:var(--muted);margin-bottom:8px;">كلمة البحث المقترحة على شمس أكاديمي:</div>
+        <div style="font-size:14px;font-weight:700;color:var(--shams);direction:rtl;">${escH(ch.shams)}</div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:9px;">
+        <a href="${shamsUrl}" target="_blank"
+          style="display:flex;align-items:center;gap:8px;padding:12px 16px;
+            background:linear-gradient(135deg,#ff6b35,#ff4500);color:white;
+            border-radius:12px;font-weight:700;font-size:14px;text-decoration:none;
+            box-shadow:0 0 15px rgba(255,107,53,.3);transition:opacity .2s;"
+          onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+          🎬 فتح شمس أكاديمي مباشرة ↗
+        </a>
+
+        <button onclick="navigator.clipboard.writeText('${ch.shams.replace(/'/g,"\\'")}').then(()=>showNotification('✅ تم النسخ'))"
+          style="display:flex;align-items:center;gap:8px;padding:11px 16px;
+            background:var(--surface2);border:1px solid var(--border2);color:var(--text);
+            border-radius:12px;font-weight:600;font-size:13.5px;cursor:pointer;
+            font-family:'Cairo',sans-serif;transition:background .15s;text-align:right;"
+          onmouseover="this.style.background='var(--surface3)'" onmouseout="this.style.background='var(--surface2)'">
+          📋 نسخ كلمة البحث
+        </button>
+
+        <button onclick="showQuickReview()"
+          style="display:flex;align-items:center;gap:8px;padding:11px 16px;
+            background:rgba(91,124,250,.1);border:1px solid rgba(91,124,250,.3);color:var(--accent);
+            border-radius:12px;font-weight:600;font-size:13.5px;cursor:pointer;
+            font-family:'Cairo',sans-serif;transition:background .15s;text-align:right;"
+          onmouseover="this.style.background='rgba(91,124,250,.18)'" onmouseout="this.style.background='rgba(91,124,250,.1)'">
+          📖 مراجعة مركزة (بدون إنترنت)
+        </button>
+
+        <button onclick="showKeyLaws()"
+          style="display:flex;align-items:center;gap:8px;padding:11px 16px;
+            background:rgba(255,209,102,.09);border:1px solid rgba(255,209,102,.25);color:var(--gold);
+            border-radius:12px;font-weight:600;font-size:13.5px;cursor:pointer;
+            font-family:'Cairo',sans-serif;transition:background .15s;text-align:right;"
+          onmouseover="this.style.background='rgba(255,209,102,.16)'" onmouseout="this.style.background='rgba(255,209,102,.09)'">
+          ⚡ أهم القوانين (بدون إنترنت)
+        </button>
+      </div>
+    </div>`;
+
+  document.getElementById('chat').innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════════
+//  TEST MODE
+// ═══════════════════════════════════════════════════
+async function startTest() {
+  if (curCh === null) { showWelcome(); return; }
+  const s = SUBJECTS[curSubj], ch = s.chapters[curCh];
+  const chat = document.getElementById('chat');
+  const tp = document.getElementById('test-panel');
+  chat.style.display = 'none';
+  tp.style.display = 'flex';
+  document.getElementById('test-header').innerHTML = `
+    <div>
+      <div style="font-size:11px;color:var(--muted);margin-bottom:3px;">اختبار وزاري نموذجي</div>
+      <div style="font-size:15px;font-weight:700;">${escH(ch.title)} — ${escH(s.name)}</div>
+    </div>
+    <div class="dots"><span></span><span></span><span></span></div>`;
+  document.getElementById('test-body').innerHTML = `
+    <div style="padding:1.5rem;color:var(--muted);">
+      جارٍ إعداد أسئلة من وزاريات 2018-2025...
+    </div>`;
+  document.getElementById('test-actions').innerHTML = '';
+
+  const sys = `أنت مدرس خبير يضع أسئلة وزارية دقيقة للسادس العلمي العراق لمادة ${s.name}، فصل "${ch.title}".
+اختر 5 أسئلة نموذجية بأسلوب الوزاريات السابقة 2018-2025.
+الأسئلة: متنوعة (نظرية + حسابية + تعريف + مقارنة) + متصاعدة الصعوبة.
+أرجع JSON بهذا الشكل بالضبط:
+{"questions":[{"q":"نص السؤال","type":"نوع السؤال","answer":"الإجابة الكاملة","marks":10}],"total":50}`;
+
+  try {
+    const data = await callOpenAIJSON(sys, `ضع 5 أسئلة وزارية للفصل: ${ch.title}`);
+    testQs = data.questions || [];
+    testAnswers = {};
+    renderTestQuestions();
+  } catch (e) {
+    document.getElementById('test-body').innerHTML = `
+      <div style="padding:1.5rem;color:var(--bad);">⚠️ خطأ في تحميل الأسئلة: ${escH(e.message)}</div>`;
+    document.getElementById('test-actions').innerHTML = `
+      <button class="abtn pr" onclick="startTest()">🔄 إعادة المحاولة</button>`;
+  }
+}
+
+function renderTestQuestions() {
+  const total = testQs.reduce((a, q) => a + (q.marks || 10), 0);
+
+  // Show progress bar
+  const pb = document.getElementById('test-progress-bar-wrap');
+  if (pb) pb.classList.add('visible');
+  updateTestProgress();
+
+  document.getElementById('test-header').innerHTML = `
+    <div>
+      <div style="font-size:11px;color:var(--muted);">اختبار وزاري نموذجي</div>
+      <div style="font-size:15px;font-weight:700;">${escH(SUBJECTS[curSubj].chapters[curCh].title)}</div>
+    </div>
+    <div style="font-size:12px;color:var(--muted);">${testQs.length} أسئلة · ${total} درجة</div>`;
+
+  document.getElementById('test-body').innerHTML = testQs.map((q, i) => `
+    <div class="qcard">
+      <div class="qnum">
+        <span class="qnum-circle">${i + 1}</span>
+        السؤال ${i + 1}
+        <span class="qtag">${escH(q.type || 'عام')}</span>
+        <span class="qmarks">${q.marks || 10} درجة</span>
+      </div>
+      <div class="qtext">${escH(q.q)}</div>
+      <textarea class="qans" id="ans-${i}" placeholder="اكتب إجابتك هنا..." rows="3" oninput="updateTestProgress()"></textarea>
+      <div class="qres" id="res-${i}"></div>
+    </div>`).join('') + '<div style="height:20px;"></div>';
+
+  document.getElementById('test-actions').innerHTML = `
+    <button class="abtn pr" id="grade-btn" onclick="submitTest()">✅ تصحيح الاختبار</button>
+    <button class="abtn" onclick="startTest()">🔄 أسئلة جديدة</button>
+    <button class="abtn" onclick="setMode('predict')">🎯 مرشحات هذا الفصل</button>`;
+}
+
+async function submitTest() {
+  const answers = testQs.map((q, i) => ({
+    q: q.q, answer: q.answer,
+    student: document.getElementById(`ans-${i}`)?.value?.trim() || '',
+    marks: q.marks || 10
+  }));
+  if (answers.every(a => !a.student)) { alert('يا علي، اكتب إجاباتك أولاً! 😊'); return; }
+  document.querySelectorAll('.abtn').forEach(b => b.disabled = true);
+
+  const s = SUBJECTS[curSubj];
+  const sys = `أنت مصحح خبير في ${s.name} للسادس العلمي العراق.
+صحّح إجابات الطالب علي بدقة وتشجيع. لكل سؤال: قيّم الإجابة، أعطِ الدرجة، وضّح ما أصاب وما أخطأ، أعط الإجابة الصحيحة مختصرة.
+أرجع JSON بهذا الشكل:
+{"results":[{"score":7,"feedback":"ما أصاب وما أخطأ","grade":"correct"}],"total":35,"msg":"رسالة تشجيع"}
+قيمة grade يجب أن تكون إحدى: correct أو partial أو wrong`;
+
+  const prompt = answers.map((a, i) =>
+    `س${i+1}: ${a.q}\nالإجابة الصحيحة: ${a.answer}\nإجابة علي: ${a.student || '(لم يجب)'}\nالدرجة الكاملة: ${a.marks}`
+  ).join('\n---\n');
+
+  try {
+    // OpenAI JSON mode — safe parse
+    const data = await callOpenAIJSON(sys, prompt);
+    showTestResults(data, answers);
+    saveTestScore(data.total || 0, testQs.reduce((a, q) => a + (q.marks || 10), 0));
+  } catch (e) {
+    document.querySelectorAll('.abtn').forEach(b => b.disabled = false);
+    alert('خطأ في التصحيح. حاول مجدداً.');
+  }
+}
+
+function showTestResults(data, answers) {
+  const total = testQs.reduce((a, q) => a + (q.marks || 10), 0);
+  const pct = Math.round(((data.total || 0) / total) * 100);
+  const color = pct >= 70 ? 'var(--ok)' : pct >= 50 ? 'var(--warn)' : 'var(--bad)';
+  const emoji = pct >= 80 ? '🌟' : pct >= 60 ? '👍' : pct >= 40 ? '💪' : '📖';
+  const weakHint = pct < 60
+    ? `<div class="warn-note" style="margin:10px 0;">⚠️ هذا الفصل يحتاج مراجعة إضافية — ابدأ بالتلخيص ثم شاهد شرحه على <a href="https://sunn0.netlify.app/" target="_blank" style="color:var(--shams);">شمس أكاديمي</a>، ثم أعد الاختبار.</div>`
+    : '';
+
+  // ① Show score card prominently at the TOP of test-body BEFORE question results
+  const topCard = document.createElement('div');
+  topCard.style.padding = '1rem 1.2rem 0';
+  topCard.innerHTML = `
+    <div class="score-card" style="border:2px solid ${color};box-shadow:0 0 20px ${color}22;">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:6px;">نتيجتك النهائية</div>
+      <div class="score-big" style="color:${color}">${data.total || 0}/${total}</div>
+      <div style="font-size:18px;margin-top:4px;">${emoji} <strong style="color:${color}">${pct}%</strong></div>
+      <div style="margin-top:10px;font-size:14px;line-height:1.85;">${escH(data.msg || '')}</div>
+      ${weakHint}
+    </div>
+    <div style="display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px;">
+      <button class="abtn pr" onclick="startTest()">🔄 اختبار جديد</button>
+      <button class="abtn" onclick="setMode('explain')">💡 شرح نقاط الضعف</button>
+      <button class="abtn" onclick="setMode('predict')">🎯 مرشحات الوزاري</button>
+      <button class="abtn" onclick="showStatsPanel()">📊 تقرير التقدم</button>
+      <a href="https://sunn0.netlify.app/" target="_blank" class="abtn" style="text-decoration:none;">🎬 شمس أكاديمي</a>
+    </div>
+    <div style="font-size:12px;color:var(--muted);padding-bottom:6px;border-bottom:1px solid var(--border);">تفاصيل تصحيح كل سؤال:</div>`;
+  document.getElementById('test-body').prepend(topCard);
+  topCard.scrollIntoView({ behavior: 'smooth' });
+
+  // ② Show individual question feedback
+  data.results?.forEach((r, i) => {
+    const el = document.getElementById(`res-${i}`);
+    if (!el) return;
+    el.style.display = 'block';
+    el.className = `qres ${r.grade === 'correct' ? 'ok' : r.grade === 'partial' ? 'partial' : 'bad'}`;
+    el.innerHTML = `<strong>${r.score}/${answers[i].marks} درجة</strong> — ${escH(r.feedback)}`;
+  });
+}
+
+// ═══════════════════════════════════════════════════
+//  API ERROR FALLBACK — يعرض بدائل محلية عند فشل الAPI
+// ═══════════════════════════════════════════════════
+function showAPIErrorFallback(errMsg) {
+  const ch = curCh !== null ? SUBJECTS[curSubj].chapters[curCh] : null;
+  const shamsUrl = ch ? `https://sunn0.netlify.app/?search=${encodeURIComponent(ch.shams)}` : 'https://sunn0.netlify.app/';
+
+  const html = `
+    <div class="warn-note" style="margin-bottom:10px;">
+      ⚠️ الخدمة الذكية متوقفة مؤقتاً بسبب الحصة أو الاتصال — ${escH(errMsg)}
+    </div>
+    <div style="font-size:13px;margin-bottom:12px;color:var(--muted);">
+      لكن الفيديو والمراجعة المركزة ما زالا متاحَين بدون إنترنت للذكاء الاصطناعي:
+    </div>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      ${ch ? `<a href="${shamsUrl}" target="_blank" class="abtn pr" style="text-decoration:none;">🎬 فتح شمس أكاديمي</a>` : ''}
+      <button class="abtn" onclick="showQuickReview()">📖 مراجعة مركزة</button>
+      <button class="abtn" onclick="showKeyLaws()">⚡ أهم القوانين</button>
+    </div>`;
+  addMsg(html, false);
+}
+
+// ═══════════════════════════════════════════════════
+//  مراجعة مركزة — محلية بالكامل
+// ═══════════════════════════════════════════════════
+function showQuickReview() {
+  if (curCh === null) { showWelcome(); return; }
+  const s = SUBJECTS[curSubj], ch = s.chapters[curCh];
+  clearAll();
+
+  if (!ch.quickReview && !ch.keyLaws && !ch.commonMistakes) {
+    document.getElementById('chat').innerHTML = `
+      <div class="welcome-card">
+        <div class="w-icon">📖</div>
+        <div class="w-title">${escH(ch.title)}</div>
+        <div class="w-sub" style="color:var(--muted);">لا توجد مراجعة مركزة مضافة لهذا الفصل بعد.</div>
+      </div>`;
+    return;
+  }
+
+  let html = `<div class="welcome-card" style="max-width:600px;text-align:right;">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+      <span style="font-size:28px;">📖</span>
+      <div>
+        <div style="font-size:16px;font-weight:700;">${escH(ch.title)}</div>
+        <div style="font-size:12px;color:var(--muted);">مراجعة مركزة — ${escH(s.name)}</div>
+      </div>
+    </div>`;
+
+  if (ch.quickReview?.length) {
+    html += `<div style="margin-bottom:14px;">
+      <div style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:8px;letter-spacing:.04em;">💡 أفكار الفصل الأساسية</div>
+      ${ch.quickReview.map(item => `
+        <div style="display:flex;gap:8px;align-items:flex-start;padding:7px 10px;background:rgba(91,124,250,.07);border-radius:8px;margin-bottom:6px;font-size:13px;line-height:1.7;">
+          <span style="color:var(--accent);font-weight:700;flex-shrink:0;">•</span>
+          <span>${escH(item)}</span>
+        </div>`).join('')}
+    </div>`;
+  }
+
+  if (ch.keyLaws?.length) {
+    html += `<div style="margin-bottom:14px;">
+      <div style="font-size:12px;font-weight:700;color:var(--gold);margin-bottom:8px;letter-spacing:.04em;">⚡ أهم القوانين والمعادلات</div>
+      ${ch.keyLaws.map(law => `
+        <div class="formula-box" style="display:block;margin-bottom:6px;font-size:13.5px;">${escH(law)}</div>`).join('')}
+    </div>`;
+  }
+
+  if (ch.commonMistakes?.length) {
+    html += `<div style="margin-bottom:6px;">
+      <div style="font-size:12px;font-weight:700;color:var(--bad);margin-bottom:8px;letter-spacing:.04em;">⚠️ الأخطاء الشائعة</div>
+      ${ch.commonMistakes.map(m => `
+        <div style="display:flex;gap:8px;align-items:flex-start;padding:7px 10px;background:rgba(245,83,83,.07);border-radius:8px;margin-bottom:6px;font-size:13px;line-height:1.7;">
+          <span style="color:var(--bad);flex-shrink:0;">✗</span>
+          <span>${escH(m)}</span>
+        </div>`).join('')}
+    </div>`;
+  }
+
+  html += `</div>`;
+  document.getElementById('chat').innerHTML = html;
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.formula-box').forEach(renderMathInElement);
+  });
+}
+
+// ═══════════════════════════════════════════════════
+//  أهم القوانين — محلي بالكامل
+// ═══════════════════════════════════════════════════
+function showKeyLaws() {
+  if (curCh === null) { showWelcome(); return; }
+  const s = SUBJECTS[curSubj], ch = s.chapters[curCh];
+  clearAll();
+
+  if (!ch.keyLaws?.length) {
+    document.getElementById('chat').innerHTML = `
+      <div class="welcome-card">
+        <div class="w-icon">⚡</div>
+        <div class="w-title">${escH(ch.title)}</div>
+        <div class="w-sub" style="color:var(--muted);">لا توجد قوانين مضافة لهذا الفصل بعد.</div>
+      </div>`;
+    return;
+  }
+
+  const lawsHtml = ch.keyLaws.map((law, i) => `
+    <div style="display:flex;align-items:flex-start;gap:10px;padding:12px 14px;
+      background:rgba(255,209,102,.07);border:1px solid rgba(255,209,102,.18);
+      border-radius:10px;margin-bottom:8px;">
+      <span style="background:rgba(255,209,102,.2);color:var(--gold);font-weight:700;
+        font-size:11px;padding:2px 7px;border-radius:10px;flex-shrink:0;margin-top:2px;">${i+1}</span>
+      <div class="katex-law" style="font-size:14px;line-height:1.7;">${escH(law)}</div>
+    </div>`).join('');
+
+  document.getElementById('chat').innerHTML = `
+    <div class="welcome-card" style="max-width:600px;text-align:right;">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+        <span style="font-size:28px;">⚡</span>
+        <div>
+          <div style="font-size:16px;font-weight:700;">${escH(ch.title)}</div>
+          <div style="font-size:12px;color:var(--muted);">أهم القوانين — ${escH(s.name)}</div>
+        </div>
+      </div>
+      ${lawsHtml}
+    </div>`;
+
+  requestAnimationFrame(() => {
+    document.querySelectorAll('.katex-law').forEach(renderMathInElement);
+  });
+}
+
+// ═══════════════════════════════════════════════════
+//  PWA — Service Worker + Install + Offline
+// ═══════════════════════════════════════════════════
+
+let deferredInstallPrompt = null;
+let swRegistration = null;
+
+// ── تسجيل Service Worker ──
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+
+  navigator.serviceWorker.register('./sw.js')
+    .then(reg => {
+      swRegistration = reg;
+      console.log('[PWA] Service Worker registered:', reg.scope);
+
+      // كشف التحديثات
+      reg.addEventListener('updatefound', () => {
+        const newWorker = reg.installing;
+        newWorker?.addEventListener('statechange', () => {
+          if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+            // يوجد تحديث جديد
+            document.getElementById('update-toast').classList.add('visible');
+          }
+        });
+      });
+    })
+    .catch(err => console.warn('[PWA] SW registration failed:', err));
+
+  // إعادة تحميل عند تفعيل SW جديد
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    window.location.reload();
+  });
+}
+
+// ── تطبيق التحديث ──
+function applyUpdate() {
+  swRegistration?.waiting?.postMessage({ type: 'SKIP_WAITING' });
+  document.getElementById('update-toast').classList.remove('visible');
+}
+
+// ── زر التثبيت ──
+window.addEventListener('beforeinstallprompt', e => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  // أظهر زر التثبيت
+  const btn = document.getElementById('install-btn');
+  if (btn) btn.classList.add('visible');
+  console.log('[PWA] Install prompt ready');
+});
+
+async function installPWA() {
+  if (!deferredInstallPrompt) {
+    // iOS لا يدعم beforeinstallprompt — أظهر تعليمات يدوية
+    showIOSInstallGuide();
+    return;
+  }
+  deferredInstallPrompt.prompt();
+  const { outcome } = await deferredInstallPrompt.userChoice;
+  console.log('[PWA] Install outcome:', outcome);
+  if (outcome === 'accepted') {
+    document.getElementById('install-btn').classList.remove('visible');
+    showNotification('✅ تم تثبيت مدرس علي على شاشتك!');
+  }
+  deferredInstallPrompt = null;
+}
+
+// إخفاء الزر بعد التثبيت
+window.addEventListener('appinstalled', () => {
+  document.getElementById('install-btn')?.classList.remove('visible');
+  deferredInstallPrompt = null;
+  showNotification('🎉 تم تثبيت التطبيق بنجاح!');
+  console.log('[PWA] App installed');
+});
+
+// ── تعليمات iOS ──
+function showIOSInstallGuide() {
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  const msg = isIOS
+    ? 'لتثبيت التطبيق على iPhone/iPad:\n① اضغط على زر المشاركة 📤\n② اختر "إضافة إلى الشاشة الرئيسية"\n③ اضغط "إضافة"'
+    : 'لتثبيت التطبيق:\nافتح قائمة المتصفح ← "تثبيت التطبيق" أو "إضافة إلى الشاشة الرئيسية"';
+  alert(msg);
+}
+
+// ── مراقبة حالة الإنترنت ──
+function updateOnlineStatus() {
+  const banner = document.getElementById('offline-banner');
+  if (!banner) return;
+  if (!navigator.onLine) {
+    banner.classList.add('visible');
+    // تأخير إخفاء الهيدر بمقدار ارتفاع البانر
+    document.querySelector('.header').style.marginTop = '38px';
+  } else {
+    banner.classList.remove('visible');
+    document.querySelector('.header').style.marginTop = '';
+  }
+}
+
+window.addEventListener('online',  updateOnlineStatus);
+window.addEventListener('offline', updateOnlineStatus);
+
+// ═══════════════════════════════════════════════════
+//  BOOT
+// ═══════════════════════════════════════════════════
+window.onload = init;
+
+// ═══════════════════════════════════════════════════
+//  STUDENT PROGRESS TRACKING  (GPT suggestion)
+// ═══════════════════════════════════════════════════
+function progressKey(subj, chIdx) { return `ali_score_${subj}_${chIdx}`; }
+
+function saveTestScore(scored, total) {
+  const key = progressKey(curSubj, curCh);
+  const pct = Math.round((scored / total) * 100);
+  const prev = JSON.parse(localStorage.getItem(key) || '[]');
+  prev.push({
+    pct,
+    scored,
+    total,
+    date: new Date().toLocaleDateString('ar-IQ'),
+    timestamp: Date.now()
+  });
+  if (prev.length > 10) prev.shift();  // Keep last 10 attempts
+  localStorage.setItem(key, JSON.stringify(prev));
+  renderChapters();
+  showProgressToast(pct);
+}
+
+function getChapterStats(subj, chIdx) {
+  const data = JSON.parse(localStorage.getItem(progressKey(subj, chIdx)) || '[]');
+  if (!data.length) return null;
+  const pcts = data.map(d => d.pct);
+  return {
+    latest: pcts[pcts.length - 1],
+    best: Math.max(...pcts),
+    avg: Math.round(pcts.reduce((a, b) => a + b, 0) / pcts.length),
+    count: pcts.length,
+    lastDate: data[data.length - 1].date
+  };
+}
+
+function getChapterScore(subj, chIdx) {
+  const stats = getChapterStats(subj, chIdx);
+  return stats ? stats.latest : null;
+}
+
+function showProgressToast(pct) {
+  const msg = pct >= 80 ? `🌟 ممتاز! ${pct}%` : pct >= 60 ? `👍 جيد! ${pct}%` : `💪 تحتاج مراجعة — ${pct}%`;
+  showNotification(msg);
+}
+
+function renderChapters() {
+  const s = SUBJECTS[curSubj];
+  document.getElementById('ch-list').innerHTML = s.chapters.map((ch, i) => {
+    const stats = getChapterStats(curSubj, i);
+    const scoreBadge = stats !== null
+      ? `<span title="آخر: ${stats.latest}% · أفضل: ${stats.best}% · محاولات: ${stats.count}"
+          style="margin-right:auto;font-size:10px;padding:2px 6px;border-radius:10px;cursor:help;
+          background:${stats.latest>=70?'rgba(78,203,132,.15)':'rgba(245,83,83,.12)'};
+          color:${stats.latest>=70?'var(--ok)':'var(--bad)'};flex-shrink:0;">${stats.latest}%</span>`
+      : '';
+    return `
+    <button class="chbtn${i === curCh ? ' on' : ''}" onclick="setCh(${i})" id="ch-${i}">
+      <span style="flex:1;text-align:right;">${escH(ch.title)}</span>
+      ${scoreBadge}
+      <span class="ch-shams" onclick="event.stopPropagation();openShamsChapter('${ch.shams.replace(/'/g,'&#39;')}')">🎬</span>
+    </button>`;
+  }).join('');
+}
+
+function getWeakChapters() {
+  const s = SUBJECTS[curSubj];
+  return s.chapters.map((ch, i) => {
+    const stats = getChapterStats(curSubj, i);
+    return { title: ch.title, index: i, score: stats ? stats.latest : null };
+  }).filter(c => c.score !== null && c.score < 60);
+}
+
+function showStatsPanel() {
+  const all = Object.keys(SUBJECTS).map(subj => {
+    const s = SUBJECTS[subj];
+    const chStats = s.chapters.map((_, i) => getChapterStats(subj, i)).filter(x => x !== null);
+    const avgs = chStats.map(c => c.avg);
+    const overallAvg = avgs.length ? Math.round(avgs.reduce((a,b)=>a+b,0)/avgs.length) : null;
+    const totalAttempts = chStats.reduce((a,c)=>a+c.count,0);
+    return { key: subj, name: s.name, icon: s.icon, color: s.color, overallAvg, tested: chStats.length, total: s.chapters.length, totalAttempts };
+  });
+
+  const rows = all.map(r => `
+    <div style="background:var(--surface3);border-radius:10px;margin-bottom:8px;overflow:hidden;">
+      <div style="display:flex;align-items:center;gap:10px;padding:10px 12px;">
+        <span style="font-size:20px;">${r.icon}</span>
+        <div style="flex:1;min-width:0;">
+          <div style="font-size:13px;font-weight:700;">${r.name}</div>
+          <div style="font-size:11px;color:var(--muted);margin-top:2px;">
+            ${r.tested > 0
+              ? `${r.tested}/${r.total} فصول مختبرة · ${r.totalAttempts} محاولة`
+              : `0/${r.total} فصول · لم يُختبر بعد`}
+          </div>
+        </div>
+        ${r.overallAvg !== null
+          ? `<div style="text-align:center;min-width:48px;padding:4px 8px;
+               background:${r.overallAvg>=70?'rgba(78,203,132,.12)':r.overallAvg>=50?'rgba(245,166,35,.1)':'rgba(245,83,83,.1)'};
+               border-radius:8px;">
+              <div style="font-size:16px;font-weight:900;color:${r.overallAvg>=70?'var(--ok)':r.overallAvg>=50?'var(--warn)':'var(--bad)'};">${r.overallAvg}%</div>
+              <div style="font-size:9px;color:var(--muted);">متوسط</div>
+             </div>`
+          : `<div style="text-align:center;min-width:48px;padding:4px 8px;
+               background:rgba(125,138,168,.08);border-radius:8px;">
+              <div style="font-size:11px;color:var(--muted);">—</div>
+              <div style="font-size:9px;color:var(--muted);">لم يُختبر</div>
+             </div>`}
+      </div>
+      <div style="padding:0 12px 10px;display:flex;justify-content:flex-end;">
+        <button onclick="clearSubjectStats('${r.key}','${r.name}')"
+          style="background:none;border:1px solid rgba(245,83,83,.3);color:var(--bad);
+            border-radius:8px;padding:5px 12px;font-size:12px;font-weight:600;cursor:pointer;
+            white-space:nowrap;font-family:'Cairo',sans-serif;transition:all .15s;display:flex;align-items:center;gap:5px;"
+          onmouseover="this.style.background='rgba(245,83,83,.12)';this.style.borderColor='rgba(245,83,83,.5)'"
+          onmouseout="this.style.background='none';this.style.borderColor='rgba(245,83,83,.3)'">
+          🗑️ مسح نتائج ${r.name} فقط
+        </button>
+      </div>
+    </div>`).join('');
+
+  const html = `
+    <div class="welcome-card" style="max-width:640px;text-align:right;">
+      <div style="font-size:22px;margin-bottom:4px;">📊 تقرير تقدم علي</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:16px;">بناءً على الاختبارات المحفوظة في هذا المتصفح</div>
+      ${rows}
+      <div style="margin-top:14px;padding:10px 12px;background:rgba(91,124,250,.07);border:1px solid rgba(91,124,250,.15);border-radius:10px;font-size:12px;color:var(--muted);line-height:1.8;">
+        💡 الشارة الخضراء = 70% فأكثر · الحمراء = تحتاج مراجعة<br>
+        زر <strong style="color:var(--bad);">🗑️ مسح نتائج [المادة] فقط</strong> يمسح نتائج تلك المادة دون المساس بالمواد الأخرى.
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+        <button class="abtn pr" onclick="backupProgress()" style="background:linear-gradient(135deg,var(--ok),#2ea868);">⬇️ نسخة احتياطية</button>
+        <button class="abtn" onclick="document.getElementById('restore-file').click()">⬆️ استعادة نسخة</button>
+        <button class="abtn" onclick="clearStats()" style="border-color:rgba(245,83,83,.3);color:var(--bad);">🗑️ مسح الكل</button>
+      </div>
+      <input type="file" id="restore-file" accept=".json" style="display:none" onchange="restoreProgress(event)">
+    </div>`;
+  document.getElementById('chat').innerHTML = html;
+}
+
+function clearSubjectStats(subjKey, subjName) {
+  if (!confirm(`هل تريد مسح جميع نتائج مادة "${subjName}" فقط؟`)) return;
+  const s = SUBJECTS[subjKey];
+  if (!s) return;
+  s.chapters.forEach((_, i) => localStorage.removeItem(progressKey(subjKey, i)));
+  renderChapters();
+  showNotification(`🗑️ تم مسح نتائج ${subjName}`);
+  showStatsPanel();
+}
+
+function backupProgress() {
+  const data = {};
+  Object.keys(localStorage).filter(k => k.startsWith('ali_')).forEach(k => {
+    data[k] = localStorage.getItem(k);
+  });
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `ali_progress_${new Date().toLocaleDateString('en-CA')}.json`;
+  a.click();
+  showNotification('✅ تم تنزيل النسخة الاحتياطية');
+}
+
+function restoreProgress(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      const data = JSON.parse(e.target.result);
+      // Validate: all keys must start with ali_
+      const valid = typeof data === 'object' && !Array.isArray(data) &&
+        Object.keys(data).every(k => k.startsWith('ali_'));
+      if (!valid) { alert('⚠️ الملف غير صالح. تأكد من رفع ملف النسخة الاحتياطية الصحيح.'); return; }
+      if (!confirm(`هل تريد استعادة ${Object.keys(data).length} سجل؟ سيتم استبدال البيانات الحالية.`)) return;
+      Object.entries(data).forEach(([k, v]) => localStorage.setItem(k, v));
+      renderChapters();
+      showNotification('✅ تم استعادة النسخة الاحتياطية بنجاح');
+      showStatsPanel();
+    } catch (err) {
+      alert('⚠️ خطأ في قراءة الملف. تأكد من صحة ملف JSON.');
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function clearStats() {
+  if (!confirm('هل تريد مسح جميع نتائج الاختبارات؟')) return;
+  Object.keys(localStorage).filter(k => k.startsWith('ali_score_')).forEach(k => localStorage.removeItem(k));
+  renderChapters();
+  showNotification('🗑️ تم مسح السجل');
+  showWelcome();
+}
+</script>
+</body>
+</html>

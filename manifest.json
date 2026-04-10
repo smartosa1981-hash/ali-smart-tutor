@@ -1,0 +1,43 @@
+{
+  "name": "مدرس علي الذكي",
+  "short_name": "مدرس علي",
+  "description": "مدرس ذكي للسادس العلمي العراق 2026 — شرح + اختبار + مراجعة",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#090c14",
+  "theme_color": "#5b7cfa",
+  "lang": "ar",
+  "dir": "rtl",
+  "categories": ["education"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "مراجعة مركزة",
+      "short_name": "مراجعة",
+      "description": "مراجعة مركزة سريعة",
+      "url": "./#review"
+    },
+    {
+      "name": "اختبار وزاري",
+      "short_name": "اختبار",
+      "description": "ابدأ اختباراً وزارياً",
+      "url": "./#test"
+    }
+  ]
+}
